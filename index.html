@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Kumar Singhal | Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --gold: #FFD700;
+      --gold2: #ff9d00;
+      --bg: #050505;
+      --bg2: #0d0d0d;
+      --bg3: #111;
+      --txt: #ffffff;
+      --muted: #888;
+      --purple: #7c3aed;
+      --purple2: #4f46e5;
+      --glow: 0 0 20px rgba(255,215,0,.5),0 0 50px rgba(255,215,0,.25);
+      --border-g: 1px solid rgba(255,215,0,.2);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--txt);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:#080808;}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+    a{text-decoration:none;color:inherit;}
+    button{cursor:pointer;}
+    img{display:block;}
+
+    /* ============================================================
+       PRELOADER
+    ============================================================ */
+    #preloader{
+      position:fixed;inset:0;background:#000;z-index:99999;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+      transition:opacity .5s;
+    }
+    .pre-logo{
+      font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:preGlow 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes preGlow{
+      from{filter:drop-shadow(0 0 8px rgba(255,215,0,.4));}
+      to{filter:drop-shadow(0 0 24px rgba(255,215,0,.9));}
+    }
+    .pre-sub{font-family:'Rajdhani',sans-serif;letter-spacing:5px;font-size:.75rem;color:var(--muted);text-transform:uppercase;}
+    .pre-bar{width:220px;height:3px;background:#1a1a1a;border-radius:3px;overflow:hidden;}
+    .pre-fill{height:100%;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));animation:fill 2.2s ease-in-out forwards;}
+    @keyframes fill{from{width:0;}to{width:100%;}}
+
+    /* ============================================================
+       CANVAS & BUBBLES
+    ============================================================ */
+    #particles-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+    .bubble-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+    .bbl{
+      position:absolute;bottom:-120px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%,rgba(255,215,0,.12),rgba(255,215,0,.02));
+      border:1px solid rgba(255,215,0,.1);animation:bblUp linear infinite;
+    }
+    @keyframes bblUp{
+      0%{transform:translateY(0) translateX(0) scale(1);opacity:0;}
+      10%{opacity:.9;}
+      90%{opacity:.2;}
+      100%{transform:translateY(-115vh) translateX(40px) scale(1.6);opacity:0;}
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    #nav{
+      position:fixed;top:0;width:100%;z-index:1000;
+      padding:1.1rem 2.5rem;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(5,5,5,.82);backdrop-filter:blur(22px);
+      border-bottom:1px solid rgba(255,215,0,.12);
+      transition:padding .3s,background .3s;
+    }
+    .nav-logo{display:flex;align-items:center;gap:1rem;}
+    .nav-hex{
+      width:46px;height:46px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Orbitron',sans-serif;font-weight:900;font-size:1rem;color:#000;
+    }
+    .nav-brand{font-family:'Orbitron',sans-serif;font-size:.88rem;font-weight:700;color:var(--gold);letter-spacing:1.5px;line-height:1.3;}
+    .nav-sub{font-size:.52rem;color:var(--muted);letter-spacing:4px;}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{
+      color:var(--muted);font-family:'Rajdhani',sans-serif;font-weight:600;
+      font-size:.92rem;letter-spacing:1px;text-transform:uppercase;
+      position:relative;transition:color .3s;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+      background:var(--gold);transition:width .3s;
+    }
+    .nav-links a:hover{color:var(--gold);}
+    .nav-links a:hover::after{width:100%;}
+    .btn-nav{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#000!important;padding:.55rem 1.4rem;font-weight:700!important;
+      clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero{
+      min-height:100vh;position:relative;z-index:2;
+      display:flex;align-items:center;justify-content:center;
+      background:
+        radial-gradient(ellipse at 15% 50%,rgba(255,215,0,.08) 0%,transparent 55%),
+        radial-gradient(ellipse at 85% 20%,rgba(255,140,0,.05) 0%,transparent 50%),
+        var(--bg);
+      overflow:hidden;
+    }
+    .hero-scanline{
+      position:absolute;top:-20%;left:-10%;width:120%;height:3px;
+      background:linear-gradient(90deg,transparent,rgba(255,215,0,.35),transparent);
+      transform:rotate(-10deg);animation:scan 7s linear infinite;
+    }
+    @keyframes scan{from{top:-20%;}to{top:120%;}}
+    .hero-content{position:relative;z-index:2;text-align:center;padding:2rem;}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);
+      padding:.4rem 1.2rem;border-radius:50px;
+      font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);
+      margin-bottom:1.5rem;animation:fadeDown .8s ease both;
+    }
+    .hero-h1{
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(2.6rem,6.5vw,6.5rem);font-weight:900;line-height:1.05;
+      margin-bottom:1rem;animation:fadeUp .9s .2s ease both;
+    }
+    .hero-h1 span{
+      background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;background-size:200% auto;animation:shimmer 3s linear infinite;
+    }
+    @keyframes shimmer{to{background-position:200% center;}}
+    .hero-p{
+      font-size:1.15rem;color:var(--muted);max-width:580px;margin:0 auto 2rem;
+      line-height:1.8;animation:fadeUp .9s .4s ease both;
+    }
+    .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .6s ease both;}
+    .btn-p{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+      padding:.95rem 2.5rem;border:none;
+      font-family:'Orbitron',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+      clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+      transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:.5rem;
+    }
+    .btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(255,215,0,.4);}
+    .btn-s{
+      background:transparent;color:var(--gold);
+      padding:.95rem 2.5rem;border:1px solid rgba(255,215,0,.45);
+      font-family:'Orbitron',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+      clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+      transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;
+    }
+    .btn-s:hover{background:rgba(255,215,0,.1);transform:translateY(-3px);}
+    .scroll-hint{
+      position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:.4rem;
+      color:var(--muted);font-size:.7rem;letter-spacing:3px;font-family:'Orbitron',sans-serif;
+      animation:bobble 2s ease infinite;
+    }
+    @keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+
+    @keyframes fadeDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    @keyframes fadeUp{from{transform:translateY(25px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+    /* ============================================================
+       MARQUEE
+    ============================================================ */
+    .marquee-band{
+      padding:1.2rem 0;overflow:hidden;position:relative;z-index:2;
+      background:rgba(255,215,0,.04);
+      border-top:1px solid rgba(255,215,0,.18);
+      border-bottom:1px solid rgba(255,215,0,.18);
+    }
+    .marquee-track{display:flex;gap:3rem;animation:mq 22s linear infinite;white-space:nowrap;}
+    .mq-item{
+      display:flex;align-items:center;gap:.75rem;flex-shrink:0;
+      font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:2px;
+      text-transform:uppercase;color:var(--muted);
+    }
+    .mq-item em{color:var(--gold);font-style:normal;}
+    @keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ============================================================
+       SECTION COMMONS
+    ============================================================ */
+    section{position:relative;z-index:2;}
+    .sec-pad{padding:6rem 2rem;}
+    .sec-head{text-align:center;margin-bottom:3.5rem;}
+    .sec-tag{
+      display:inline-block;color:var(--gold);
+      font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:4px;
+      text-transform:uppercase;margin-bottom:.75rem;
+    }
+    .sec-h2{
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(1.7rem,4vw,2.9rem);font-weight:700;line-height:1.2;
+      margin-bottom:.75rem;
+    }
+    .sec-h2 span{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .sep{width:70px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:.85rem auto;}
+    .sec-p{color:var(--muted);max-width:580px;margin:0 auto;font-size:.98rem;line-height:1.75;}
+
+    /* ============================================================
+       CARS SECTION
+    ============================================================ */
+    .cars-sec{padding:6rem 2rem;background:linear-gradient(180deg,var(--bg) 0%,#080808 100%);}
+    .cars-grid{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+      gap:1.75rem;max-width:1420px;margin:0 auto;
+    }
+    .car-card{
+      background:var(--bg2);border:1px solid rgba(255,215,0,.1);
+      overflow:hidden;position:relative;transition:all .4s;
+    }
+    .car-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      opacity:0;transition:opacity .35s;
+    }
+    .car-card:hover::before{opacity:1;}
+    .car-card:hover{
+      border-color:rgba(255,215,0,.4);transform:translateY(-9px);
+      box-shadow:0 25px 65px rgba(0,0,0,.6),0 0 35px rgba(255,215,0,.1);
+    }
+    .car-img{width:100%;height:215px;overflow:hidden;position:relative;}
+    .car-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;filter:brightness(.85) saturate(1.15);}
+    .car-card:hover .car-img img{transform:scale(1.09);}
+    .car-img-ov{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85) 100%);
+    }
+    .car-bdg{
+      position:absolute;top:1rem;right:1rem;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+      padding:.22rem .7rem;font-size:.65rem;font-weight:700;
+      font-family:'Orbitron',sans-serif;letter-spacing:1px;
+      clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+    }
+    .car-stars{position:absolute;bottom:.9rem;left:1rem;display:flex;gap:.2rem;}
+    .car-stars i{color:var(--gold);font-size:.75rem;}
+    .car-info{padding:1.4rem;}
+    .car-brand-lbl{font-size:.7rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-family:'Orbitron',sans-serif;margin-bottom:.25rem;}
+    .car-name{font-family:'Orbitron',sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:.35rem;}
+    .car-edition{font-size:.82rem;color:var(--muted);margin-bottom:1rem;}
+    .car-specs{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.9rem;}
+    .car-spec{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);}
+    .car-spec i{color:var(--gold);font-size:.72rem;width:12px;}
+    .car-price-row{
+      display:flex;align-items:center;justify-content:space-between;
+      padding-top:.9rem;border-top:1px solid rgba(255,255,255,.05);
+    }
+    .car-price{font-family:'Orbitron',sans-serif;font-size:1.22rem;font-weight:700;color:var(--gold);}
+    .car-orig{text-decoration:line-through;color:#555;font-size:.85rem;}
+    .car-save{
+      background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25);
+      color:var(--gold);padding:.25rem .6rem;font-size:.65rem;
+      font-family:'Orbitron',sans-serif;
+    }
+    .car-actions{display:flex;gap:.5rem;margin-top:1rem;}
+    .btn-cfg{
+      flex:1;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+      border:none;padding:.72rem;
+      font-family:'Orbitron',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1px;
+      text-transform:uppercase;
+      clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+      transition:all .3s;
+    }
+    .btn-cfg:hover{transform:scale(1.02);box-shadow:0 6px 22px rgba(255,215,0,.4);}
+    .btn-wl{
+      background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25);
+      color:var(--gold);padding:.72rem 1rem;transition:all .3s;
+    }
+    .btn-wl:hover{background:rgba(255,215,0,.2);}
+
+    /* ============================================================
+       STATS
+    ============================================================ */
+    .stats-sec{
+      padding:5rem 2rem;
+      background:linear-gradient(135deg,rgba(255,215,0,.04) 0%,transparent 60%);
+      border-top:1px solid rgba(255,215,0,.1);border-bottom:1px solid rgba(255,215,0,.1);
+    }
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2rem;max-width:1000px;margin:0 auto;}
+    .stat-box{
+      text-align:center;padding:2rem 1rem;
+      background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);
+      transition:all .3s;
+    }
+    .stat-box:hover{border-color:rgba(255,215,0,.3);transform:translateY(-4px);}
+    .stat-n{
+      font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:900;
+      color:var(--gold);display:block;text-shadow:var(--glow);
+    }
+    .stat-l{color:var(--muted);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-top:.4rem;}
+
+    /* ============================================================
+       AI TOOLS
+    ============================================================ */
+    .ai-sec{
+      padding:6rem 2rem;
+      background:linear-gradient(135deg,rgba(124,58,237,.04) 0%,rgba(79,70,229,.03) 100%);
+      border-bottom:1px solid rgba(124,58,237,.18);
+    }
+    .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:1250px;margin:3rem auto 0;}
+    .ai-card{
+      background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.2);
+      padding:1.75rem;text-align:center;transition:all .35s;position:relative;overflow:hidden;
+    }
+    .ai-card::after{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at 50% 0%,rgba(124,58,237,.15),transparent 60%);
+      opacity:0;transition:opacity .35s;
+    }
+    .ai-card:hover::after{opacity:1;}
+    .ai-card:hover{border-color:rgba(124,58,237,.5);transform:translateY(-6px);box-shadow:0 18px 45px rgba(124,58,237,.2);}
+    .ai-icon{font-size:2.4rem;margin-bottom:.75rem;}
+    .ai-name{font-family:'Orbitron',sans-serif;font-size:.82rem;color:var(--purple);margin-bottom:.5rem;}
+    .ai-desc{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+    /* ============================================================
+       FEATURES
+    ============================================================ */
+    .feat-sec{padding:6rem 2rem;background:var(--bg);}
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem;max-width:1250px;margin:0 auto;}
+    .feat-card{
+      background:var(--bg2);border:1px solid rgba(255,255,255,.05);
+      padding:2rem;transition:all .4s;position:relative;overflow:hidden;
+    }
+    .feat-card::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--gold),var(--gold2));
+      transform:scaleX(0);transform-origin:left;transition:transform .4s;
+    }
+    .feat-card:hover::after{transform:scaleX(1);}
+    .feat-card:hover{border-color:rgba(255,215,0,.2);transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.45);}
+    .feat-icon{
+      width:58px;height:58px;
+      background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.4rem;color:var(--gold);margin-bottom:1.4rem;
+      clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    }
+    .feat-h{font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.7rem;}
+    .feat-p{color:var(--muted);font-size:.88rem;line-height:1.75;}
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    .contact-sec{padding:6rem 2rem;background:linear-gradient(180deg,#080808 0%,var(--bg) 100%);}
+    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1200px;margin:0 auto;}
+    .cinfo{display:flex;flex-direction:column;gap:1.5rem;}
+    .citem{
+      display:flex;align-items:flex-start;gap:1rem;
+      padding:1.4rem;background:var(--bg2);
+      border:1px solid rgba(255,255,255,.05);transition:all .3s;
+    }
+    .citem:hover{border-color:rgba(255,215,0,.3);transform:translateX(5px);}
+    .cicon{
+      width:48px;height:48px;flex-shrink:0;
+      background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;color:var(--gold);
+    }
+    .cd h4{font-family:'Orbitron',sans-serif;font-size:.72rem;color:var(--gold);letter-spacing:2px;margin-bottom:.3rem;}
+    .cd a,.cd p{color:var(--muted);font-size:.93rem;transition:color .3s;}
+    .cd a:hover{color:var(--gold);}
+    .socials{display:flex;gap:.8rem;margin-top:.5rem;}
+    .soc{
+      width:48px;height:48px;border:1px solid rgba(255,215,0,.25);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-size:1.1rem;transition:all .3s;
+    }
+    .soc:hover{background:rgba(255,215,0,.1);color:var(--gold);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 22px rgba(255,215,0,.2);}
+
+    .cform{display:flex;flex-direction:column;gap:1rem;}
+    .cform input,.cform textarea,.cform select{
+      width:100%;background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.07);color:#fff;
+      padding:.95rem 1.2rem;font-family:'Rajdhani',sans-serif;font-size:.95rem;
+      outline:none;transition:border-color .3s;
+    }
+    .cform input:focus,.cform textarea:focus,.cform select:focus{border-color:rgba(255,215,0,.5);}
+    .cform input::placeholder,.cform textarea::placeholder{color:rgba(255,255,255,.25);}
+    .cform textarea{height:115px;resize:none;}
+    .cform select option{background:#1a1a1a;}
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer{background:#030303;border-top:1px solid rgba(255,215,0,.18);padding:3.5rem 2rem 1.5rem;}
+    .ft-inner{max-width:1250px;margin:0 auto;}
+    .ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+    .ft-brand-name{font-family:'Orbitron',sans-serif;font-size:.88rem;color:var(--gold);margin-bottom:.9rem;}
+    .ft-brand p{color:var(--muted);font-size:.88rem;line-height:1.75;margin-bottom:1.2rem;}
+    .ft-col h4{font-family:'Orbitron',sans-serif;font-size:.72rem;color:var(--gold);letter-spacing:2px;margin-bottom:1.2rem;}
+    .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+    .ft-col ul a{color:var(--muted);font-size:.88rem;transition:color .3s;}
+    .ft-col ul a:hover{color:var(--gold);}
+    .ft-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;flex-wrap:wrap;gap:.5rem;}
+
+    /* ============================================================
+       CUSTOMIZATION MODAL
+    ============================================================ */
+    .modal-ov{
+      position:fixed;inset:0;background:rgba(0,0,0,.88);
+      z-index:5000;display:none;align-items:center;justify-content:center;
+      backdrop-filter:blur(12px);
+    }
+    .modal-ov.on{display:flex;}
+    .modal-box{
+      background:#0d0d0d;border:1px solid rgba(255,215,0,.32);
+      max-width:920px;width:95%;max-height:88vh;overflow-y:auto;
+      animation:mIn .38s ease;
+    }
+    @keyframes mIn{from{transform:translateY(50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .modal-hd{
+      padding:1.4rem 2rem;border-bottom:1px solid rgba(255,215,0,.18);
+      display:flex;justify-content:space-between;align-items:center;
+      background:rgba(255,215,0,.04);
+    }
+    .modal-title{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--gold);}
+    .modal-close{
+      background:none;border:1px solid rgba(255,215,0,.25);
+      color:var(--gold);width:34px;height:34px;font-size:.9rem;transition:all .3s;
+    }
+    .modal-close:hover{background:rgba(255,215,0,.18);}
+    .modal-bd{padding:2rem;}
+    .cfg-sec{margin-bottom:1.75rem;}
+    .cfg-lbl{
+      font-family:'Orbitron',sans-serif;font-size:.72rem;color:var(--gold);
+      letter-spacing:2px;margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;
+    }
+    .colors{display:flex;gap:.7rem;flex-wrap:wrap;}
+    .col-dot{
+      width:38px;height:38px;border-radius:50%;
+      border:2px solid transparent;cursor:pointer;transition:all .3s;
+    }
+    .col-dot.on,.col-dot:hover{border-color:var(--gold);transform:scale(1.25);box-shadow:0 0 14px rgba(255,215,0,.5);}
+    .mods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.7rem;}
+    .mod-item{
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+      padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem;
+      cursor:pointer;transition:all .3s;font-size:.83rem;
+    }
+    .mod-item:hover,.mod-item.on{border-color:rgba(255,215,0,.4);background:rgba(255,215,0,.06);color:var(--gold);}
+    .mod-item i{color:var(--gold);font-size:.78rem;width:14px;}
+    .price-bar{
+      background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.2);
+      padding:1.4rem;display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:1rem;
+    }
+    .tot-price{font-family:'Orbitron',sans-serif;font-size:1.8rem;color:var(--gold);}
+    .price-btns{display:flex;gap:.5rem;}
+
+    /* ============================================================
+       CHATBOT
+    ============================================================ */
+    .chat-fab{position:fixed;bottom:2rem;right:2rem;z-index:4000;}
+    .chat-toggle{
+      width:64px;height:64px;border-radius:50%;border:none;
+      background:linear-gradient(135deg,var(--purple),var(--purple2));
+      color:#fff;font-size:1.4rem;
+      box-shadow:0 8px 30px rgba(124,58,237,.55),0 0 60px rgba(124,58,237,.2);
+      animation:chatPulse 3s ease infinite;transition:transform .3s;
+      position:relative;
+    }
+    @keyframes chatPulse{
+      0%,100%{box-shadow:0 8px 30px rgba(124,58,237,.55),0 0 60px rgba(124,58,237,.2);}
+      50%{box-shadow:0 8px 42px rgba(124,58,237,.75),0 0 80px rgba(124,58,237,.35);}
+    }
+    .chat-toggle:hover{transform:scale(1.1);}
+    .chat-notif{
+      position:absolute;top:-5px;right:-5px;width:22px;height:22px;
+      background:#ef4444;border-radius:50%;color:#fff;font-size:.68rem;font-weight:700;
+      display:flex;align-items:center;justify-content:center;
+      animation:notifPop 2s ease infinite;
+    }
+    @keyframes notifPop{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+    .chat-win{
+      position:absolute;bottom:78px;right:0;width:370px;height:510px;
+      background:#0a0a0a;border:1px solid rgba(124,58,237,.38);
+      border-radius:16px;overflow:hidden;
+      display:none;flex-direction:column;
+      box-shadow:0 22px 65px rgba(0,0,0,.85),0 0 45px rgba(124,58,237,.18);
+      animation:slideUp .3s ease;
+    }
+    .chat-win.on{display:flex;}
+    @keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .chat-hd{
+      padding:1rem 1.25rem;
+      background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(79,70,229,.18));
+      border-bottom:1px solid rgba(124,58,237,.28);
+      display:flex;align-items:center;gap:.75rem;
+    }
+    .chat-av{
+      width:38px;height:38px;border-radius:50%;
+      background:linear-gradient(135deg,var(--purple),var(--purple2));
+      display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+    }
+    .chat-n{font-family:'Orbitron',sans-serif;font-size:.82rem;}
+    .chat-st{font-size:.68rem;color:#4ade80;display:flex;align-items:center;gap:.3rem;}
+    .chat-st::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;animation:stPulse 2s infinite;}
+    @keyframes stPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+    .chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.9rem;}
+    .chat-msgs::-webkit-scrollbar{width:3px;}
+    .chat-msgs::-webkit-scrollbar-thumb{background:rgba(124,58,237,.4);}
+    .msg{display:flex;gap:.5rem;animation:msgIn .3s ease;}
+    @keyframes msgIn{from{transform:translateY(8px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    .msg.u{flex-direction:row-reverse;}
+    .msg-bbl{max-width:82%;padding:.7rem .95rem;border-radius:12px;font-size:.83rem;line-height:1.55;}
+    .msg.b .msg-bbl{background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.28);border-radius:0 12px 12px 12px;}
+    .msg.u .msg-bbl{background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,140,0,.18));border:1px solid rgba(255,215,0,.28);border-radius:12px 0 12px 12px;}
+    .typing-bbl{display:flex;gap:4px;align-items:center;padding:.6rem .9rem;}
+    .typing-bbl span{width:7px;height:7px;border-radius:50%;background:rgba(124,58,237,.7);animation:typeDot 1.4s ease infinite;}
+    .typing-bbl span:nth-child(2){animation-delay:.2s;}
+    .typing-bbl span:nth-child(3){animation-delay:.4s;}
+    @keyframes typeDot{0%,100%{transform:translateY(0);opacity:.4;}50%{transform:translateY(-5px);opacity:1;}}
+    .chat-sugg{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 1rem .6rem;}
+    .sugg-btn{
+      background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.28);
+      color:rgba(255,255,255,.65);padding:.28rem .65rem;border-radius:20px;
+      font-size:.72rem;transition:all .3s;
+    }
+    .sugg-btn:hover{background:rgba(124,58,237,.3);color:#fff;}
+    .chat-inp-area{padding:.85rem;border-top:1px solid rgba(124,58,237,.25);display:flex;gap:.5rem;}
+    .chat-inp{
+      flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(124,58,237,.28);
+      color:#fff;padding:.7rem .95rem;border-radius:8px;
+      font-family:'Rajdhani',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;
+    }
+    .chat-inp:focus{border-color:rgba(124,58,237,.6);}
+    .chat-inp::placeholder{color:rgba(255,255,255,.28);}
+    .chat-send{
+      background:linear-gradient(135deg,var(--purple),var(--purple2));
+      border:none;color:#fff;width:40px;height:40px;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;transition:all .3s;
+    }
+    .chat-send:hover{transform:scale(1.07);box-shadow:0 5px 20px rgba(124,58,237,.5);}
+
+    /* ============================================================
+       NOTIFICATION TOAST
+    ============================================================ */
+    .toast{
+      position:fixed;bottom:6rem;left:50%;transform:translateX(-50%);
+      background:rgba(5,5,5,.94);border:1px solid rgba(255,215,0,.35);
+      color:#fff;padding:1rem 2rem;z-index:9999;
+      font-family:'Rajdhani',sans-serif;font-size:.95rem;
+      border-radius:4px;box-shadow:0 12px 35px rgba(0,0,0,.6);
+      animation:fadeUp .3s ease;text-align:center;
+      pointer-events:none;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:900px){
+      .nav-links{display:none;}
+      .contact-wrap{grid-template-columns:1fr;}
+      .ft-top{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:600px){
+      .ft-top{grid-template-columns:1fr;}
+      .hero-h1{font-size:2.2rem;}
+      .hero-btns{flex-direction:column;align-items:center;}
+      .chat-win{width:calc(100vw - 2rem);right:0;}
+      .price-btns{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== PRELOADER ===================== -->
+<div id="preloader">
+  <div class="pre-logo">ADITYA KUMAR</div>
+  <div class="pre-sub">Loading Developer Portfolio</div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- ===================== BUBBLES ===================== -->
+<div class="bubble-wrap" id="bblWrap"></div>
+
+<!-- ===================== PARTICLES ===================== -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-hex">AS</div>
+    <div>
+      <div class="nav-brand">Adityakumar Singhal</div>
+      <div class="nav-sub">SOFTWARE DEVELOPER</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#cars">Projects</a></li>
+    <li><a href="#ai-sec">Skills</a></li>
+    <li><a href="#features">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="btn-nav">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-scanline"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-code"></i>
+      Full Stack Development &nbsp;·&nbsp; Premium UI/UX
+    </div>
+    <h1 class="hero-h1">
+      CRAFTING DIGITAL<br><span>PERFECTION</span>
+    </h1>
+    <p class="hero-p">
+      Software developer crafting premium, high-performance web applications and digital experiences solving real-world problems.
+    </p>
+    <div class="hero-btns">
+      <a href="#cars" class="btn-p"><i class="fas fa-laptop-code"></i> View Projects</a>
+      <a href="#contact" class="btn-s"><i class="fas fa-envelope"></i> Contact Me</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee-band">
+  <div class="marquee-track" id="mqTrack"></div>
+</div>
+
+<!-- ===================== CARS ===================== -->
+<section class="cars-sec" id="cars">
+  <div class="sec-head">
+    <div class="sec-tag">My Work</div>
+    <h2 class="sec-h2">Featured <span>Projects</span></h2>
+    <div class="sep"></div>
+    <p class="sec-p">A collection of my recent software development projects, spanning from frontend web apps to complex backend systems.</p>
+  </div>
+  <div class="cars-grid" id="carsGrid"></div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats-sec">
+  <div class="stats-grid">
+    <div class="stat-box"><span class="stat-n" data-target="30">0</span><div class="stat-l">Projects Built</div></div>
+    <div class="stat-box"><span class="stat-n" data-target="15">0</span><div class="stat-l">Tech Stacks</div></div>
+    <div class="stat-box"><span class="stat-n" data-target="100">0</span><div class="stat-l">Bugs Squashed</div></div>
+    <div class="stat-box"><span class="stat-n" data-target="100">0</span><div class="stat-l">Code Quality %</div></div>
+  </div>
+</section>
+
+<!-- ===================== AI TOOLS ===================== -->
+<section class="ai-sec sec-pad" id="ai-sec">
+  <div class="sec-head">
+    <div class="sec-tag" style="color:var(--purple)">AI-Powered</div>
+    <h2 class="sec-h2">Technical <span style="background:linear-gradient(135deg,var(--purple),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Skills</span></h2>
+    <div class="sep" style="background:linear-gradient(90deg,var(--purple),var(--purple2))"></div>
+    <p class="sec-p">Languages, frameworks, and tools I use to build scalable and maintainable applications.</p>
+  </div>
+  <div class="ai-grid">
+    <div class="ai-card"><div class="ai-icon">🤖</div><div class="ai-name">Frontend Dev</div><div class="ai-desc">React, Vue, HTML, CSS, Tailwind, crafting pixel-perfect responsive interfaces.</div></div>
+    <div class="ai-card"><div class="ai-icon">🎨</div><div class="ai-name">Backend Dev</div><div class="ai-desc">Node.js, Express, Python, Django, building robust and scalable APIs.</div></div>
+    <div class="ai-card"><div class="ai-icon">💰</div><div class="ai-name">Databases</div><div class="ai-desc">MongoDB, PostgreSQL, MySQL, Redis, structuring data efficiently for scale.</div></div>
+    <div class="ai-card"><div class="ai-icon">🔧</div><div class="ai-name">DevOps & Cloud</div><div class="ai-desc">AWS, Docker, CI/CD, keeping services running smoothly and reliably.</div></div>
+    <div class="ai-card"><div class="ai-icon">📊</div><div class="ai-name">Architecture</div><div class="ai-desc">Microservices, solid design principles, code refactoring and clean code.</div></div>
+    <div class="ai-card"><div class="ai-icon">🥽</div><div class="ai-name">Tools & Git</div><div class="ai-desc">Git, GitHub, VS Code, agile methodologies, and seamless team collaboration.</div></div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="feat-sec sec-pad" id="features">
+  <div class="sec-head">
+    <div class="sec-tag">What I Offer</div>
+    <h2 class="sec-h2">Premium <span>Services</span></h2>
+    <div class="sep"></div>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-shield-halved"></i></div><h3 class="feat-h">Clean Code</h3><p class="feat-p">I write maintainable, well-documented, and tested code that scales effortlessly as your business grows.</p></div>
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-certificate"></i></div><h3 class="feat-h">Modern Tech Stack</h3><p class="feat-p">Utilizing the latest frameworks and tools to ensure your product is cutting-edge and performant.</p></div>
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-paintbrush"></i></div><h3 class="feat-h">Pixel Perfect UI</h3><p class="feat-p">Translating Figma designs into precise, responsive, and beautiful user interfaces.</p></div>
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-gauge-high"></i></div><h3 class="feat-h">Metrics Tuning</h3><p class="feat-p">Optimizing web vital metrics, reducing load times, and ensuring a buttery smooth user experience.</p></div>
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-car-side"></i></div><h3 class="feat-h">API Development</h3><p class="feat-p">Designing secure, RESTful, and GraphQL APIs for seamless data exchange between services.</p></div>
+    <div class="feat-card"><div class="feat-icon"><i class="fas fa-clock"></i></div><h3 class="feat-h">Fast Turnaround</h3><p class="feat-p">Rapid prototyping and agile development to bring your ideas to life quickly and efficiently.</p></div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact-sec" id="contact">
+  <div class="sec-head">
+    <div class="sec-tag">Get in Touch</div>
+    <h2 class="sec-h2">Contact <span>Us</span></h2>
+    <div class="sep"></div>
+    <p class="sec-p">Ready to build something amazing? Let's talk about your next project.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="cinfo">
+      <div class="citem">
+        <div class="cicon"><i class="fas fa-envelope"></i></div>
+        <div class="cd">
+          <h4>Email Us</h4>
+          <a href="mailto:vibhusinghal2006@gmail.com">vibhusinghal2006@gmail.com</a>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="cicon"><i class="fab fa-github"></i></div>
+        <div class="cd">
+          <h4>GitHub</h4>
+          <a href="https://github.com/AdityaSinghal28" target="_blank">github.com/AdityaSinghal28</a>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="cicon"><i class="fab fa-linkedin-in"></i></div>
+        <div class="cd">
+          <h4>LinkedIn</h4>
+          <a href="https://www.linkedin.com/in/aditya-kumar-singhal-318458325" target="_blank">Aditya Kumar Singhal</a>
+        </div>
+      </div>
+      <div class="citem">
+        <div class="cicon"><i class="fas fa-building"></i></div>
+        <div class="cd">
+          <h4>Company</h4>
+          <p>Aditya Kumar Singhal<br>Software Developer</p>
+        </div>
+      </div>
+      <div class="socials">
+        <a href="mailto:vibhusinghal2006@gmail.com" class="soc" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://github.com/AdityaSinghal28" class="soc" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aditya-kumar-singhal-318458325" class="soc" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="soc" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <form class="cform" id="contactForm">
+      <input type="text" placeholder="Your Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <input type="tel" placeholder="Phone Number" />
+      <select>
+        <option value="">— Select Subject —</option>
+        <option>Web Development</option><option>Mobile App</option>
+        <option>UI/UX Design</option><option>Consulting</option>
+        <option>Backend System</option><option>Other</option>
+        
+        
+        
+      </select>
+      <textarea placeholder="Tell me about your project requirements…"></textarea>
+      <button type="submit" class="btn-p" style="width:100%;justify-content:center;">
+        <i class="fas fa-paper-plane"></i>&nbsp;Send Enquiry
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-brand-name">ADITYA KUMAR</div>
+        <p>A passionate software developer creating beautiful, scalable, and impactful digital experiences.</p>
+        <div class="socials">
+          <a href="mailto:vibhusinghal2006@gmail.com" class="soc"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/AdityaSinghal28" class="soc" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/aditya-kumar-singhal-318458325" class="soc" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h4>Projects</h4>
+        <ul>
+          <li><a href="#">E-Commerce</a></li>
+          <li><a href="#">Social Media</a></li>
+          <li><a href="#">Dashboard App</a></li>
+          <li><a href="#">Fintech API</a></li>
+          <li><a href="#">Portfolio Site</a></li>
+          <li><a href="#">Mobile App</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Frontend Dev</a></li>
+          <li><a href="#">Backend Dev</a></li>
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">DevOps</a></li>
+          <li><a href="#">Cloud Hosting</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2024 Aditya Kumar Singhal. All rights reserved.</span>
+      <span>Built with passion for code and design</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CHATBOT ===================== -->
+<div class="chat-fab">
+  <div class="chat-win" id="chatWin">
+    <div class="chat-hd">
+      <div class="chat-av"><i class="fas fa-robot"></i></div>
+      <div>
+        <div class="chat-n">AS DevBot AI</div>
+        <div class="chat-st">Online &nbsp;·&nbsp; Ready to help</div>
+      </div>
+      <button onclick="toggleChat()" style="background:none;border:none;color:var(--muted);margin-left:auto;font-size:1rem;"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg b">
+        <div class="msg-bbl">
+          👋 Hey! I'm <strong>AS DevBot</strong> — your personal AI assistant for Aditya's Portfolio.<br><br>
+          Ask me anything about my projects, tech stack, or experience!
+        </div>
+      </div>
+    </div>
+    <div class="chat-sugg">
+      <button class="sugg-btn" onclick="useSugg(this)">Swift price?</button>
+      <button class="sugg-btn" onclick="useSugg(this)">Body kit options</button>
+      <button class="sugg-btn" onclick="useSugg(this)">Book appointment</button>
+      <button class="sugg-btn" onclick="useSugg(this)">Best off-road car</button>
+    </div>
+    <div class="chat-inp-area">
+      <input class="chat-inp" id="chatInp" placeholder="Ask me anything…" onkeydown="if(event.key==='Enter')sendMsg()" />
+      <button class="chat-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()" title="Chat with AI">
+    <i class="fas fa-robot" id="chatIco"></i>
+    <span class="chat-notif" id="chatNotif">1</span>
+  </button>
+</div>
+
+<!-- ===================== CAR VIEW DETAILS MODAL ===================== -->
+<div class="modal-ov" id="modalOv">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div class="modal-title" id="modalTitle">Project Details</div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-bd">
+      <!-- COLOR -->
+      <div class="cfg-sec">
+        <div class="cfg-lbl"><i class="fas fa-palette"></i> Technologies Used</div>
+        <div class="colors">
+          <div class="col-dot on"  style="background:#FFD700"               data-c="Lamborghini Yellow"  onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#e00"                  data-c="Ferrari Red"         onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#000;border:1px solid #333" data-c="Midnight Black" onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#f0f0f0;border:1px solid #333" data-c="Pearl White" onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#1a1a8e"               data-c="Midnight Blue"       onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#2d862d"               data-c="British Racing Green" onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#7c3aed"               data-c="Ultra Violet"        onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:linear-gradient(135deg,#ccc,#888)" data-c="Silver Chrome" onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:linear-gradient(135deg,#ffd700,#ff8c00)" data-c="Gold Rush" onclick="pickColor(this)"></div>
+          <div class="col-dot"     style="background:#ff4500"               data-c="Volcanic Orange"     onclick="pickColor(this)"></div>
+        </div>
+        <p style="font-size:.78rem;color:#555;margin-top:.6rem">Selected: <span id="selColor" style="color:var(--gold)">Lamborghini Yellow</span></p>
+      </div>
+      <!-- BODY -->
+      <div class="cfg-sec">
+        <div class="cfg-lbl"><i class="fas fa-car-side"></i> Key Features</div>
+        <div class="mods-grid">
+          <div class="mod-item" onclick="togMod(this,45000)"><i class="fas fa-expand"></i> Wide Body Kit</div>
+          <div class="mod-item" onclick="togMod(this,25000)"><i class="fas fa-wind"></i> Front Splitter</div>
+          <div class="mod-item" onclick="togMod(this,18000)"><i class="fas fa-arrow-down"></i> Rear Diffuser</div>
+          <div class="mod-item" onclick="togMod(this,30000)"><i class="fas fa-minus"></i> Roof Spoiler</div>
+          <div class="mod-item" onclick="togMod(this,15000)"><i class="fas fa-grip-lines-vertical"></i> Side Skirts</div>
+          <div class="mod-item" onclick="togMod(this,20000)"><i class="fas fa-door-open"></i> Scissor Doors</div>
+        </div>
+      </div>
+      <!-- PERFORMANCE -->
+      <div class="cfg-sec">
+        <div class="cfg-lbl"><i class="fas fa-gauge-high"></i> Metrics</div>
+        <div class="mods-grid">
+          <div class="mod-item" onclick="togMod(this,35000)"><i class="fas fa-microchip"></i> ECU Remap</div>
+          <div class="mod-item" onclick="togMod(this,22000)"><i class="fas fa-fire"></i> Sport Exhaust</div>
+          <div class="mod-item" onclick="togMod(this,28000)"><i class="fas fa-arrows-up-down"></i> Sport Suspension</div>
+          <div class="mod-item" onclick="togMod(this,40000)"><i class="fas fa-snowflake"></i> Cold Air Intake</div>
+          <div class="mod-item" onclick="togMod(this,55000)"><i class="fas fa-circle-stop"></i> Big Brake Kit</div>
+          <div class="mod-item" onclick="togMod(this,18000)"><i class="fas fa-rotate"></i> Sport Wheels</div>
+        </div>
+      </div>
+      <!-- INTERIOR -->
+      <div class="cfg-sec">
+        <div class="cfg-lbl"><i class="fas fa-star"></i> Links</div>
+        <div class="mods-grid">
+          <div class="mod-item" onclick="togMod(this,50000)"><i class="fas fa-couch"></i> Bucket Seats</div>
+          <div class="mod-item" onclick="togMod(this,25000)"><i class="fas fa-circle-dot"></i> Sport Steering</div>
+          <div class="mod-item" onclick="togMod(this,30000)"><i class="fas fa-tablet-screen-button"></i> Digital Dash</div>
+          <div class="mod-item" onclick="togMod(this,15000)"><i class="fas fa-lightbulb"></i> Ambient Lighting</div>
+          <div class="mod-item" onclick="togMod(this,20000)"><i class="fas fa-music"></i> Premium Sound</div>
+          <div class="mod-item" onclick="togMod(this,12000)"><i class="fas fa-grip-horizontal"></i> Carbon Trim</div>
+        </div>
+      </div>
+      <!-- PRICE -->
+      <div class="price-bar">
+        <div>
+          <div style="color:var(--muted);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem">Project Complexity Score</div>
+          <div class="tot-price" id="totPrice">100</div>
+          <div style="color:var(--muted);font-size:.72rem;margin-top:.3rem">Base car price not included</div>
+        </div>
+        <div class="price-btns">
+          <button class="btn-p" onclick="addCart()"><i class="fas fa-cart-shopping"></i>&nbsp;Add to Cart</button>
+          <button class="btn-s" onclick="shareConf()" style="padding:.7rem 1.2rem"><i class="fas fa-share-nodes"></i>&nbsp;Share</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+/* ──────────── PRELOADER ──────────── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const p = document.getElementById('preloader');
+    p.style.opacity = '0'; p.style.transition = 'opacity .5s';
+    setTimeout(() => p.remove(), 550);
+  }, 2400);
+});
+
+/* ──────────── PARTICLES ──────────── */
+(function(){
+  const c = document.getElementById('particles-canvas');
+  const x = c.getContext('2d');
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+  resize();
+  window.addEventListener('resize', resize);
+  const pts = Array.from({length:90}, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 1.4 + .4,
+    dx: (Math.random() - .5) * .45, dy: (Math.random() - .5) * .45,
+    a: Math.random() * .45 + .08
+  }));
+  (function draw(){
+    x.clearRect(0, 0, c.width, c.height);
+    pts.forEach(p => {
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      x.fillStyle = `rgba(255,215,0,${p.a})`; x.fill();
+      p.x += p.dx; p.y += p.dy;
+      if(p.x < 0 || p.x > c.width) p.dx *= -1;
+      if(p.y < 0 || p.y > c.height) p.dy *= -1;
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ──────────── BUBBLES ──────────── */
+function spawnBubble(){
+  const b = document.createElement('div');
+  b.className = 'bbl';
+  const s = Math.random()*65+18;
+  b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}vw;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*3}s`;
+  document.getElementById('bblWrap').appendChild(b);
+  setTimeout(() => b.remove(), 22000);
+}
+setInterval(spawnBubble, 1400);
+
+/* ──────────── MARQUEE ──────────── */
+const mqItems = [
+  {t:'Full Stack Development',e:'⚡'},{t:'React.js & Next.js',e:'⚛️'},
+  {t:'API Development',e:'🚀'},{t:'UI/UX Design',e:'🎨'},
+  {t:'Database Design',e:'🗄️'},{t:'Cloud Architecture',e:'☁️'},
+  {t:'Aditya Kumar Singhal',e:'👨‍💻'},{t:'Machine Learning',e:'🤖'},
+  {t:'Open Source',e:'🌍'},{t:'Problem Solving',e:'🧠'},
+];
+const mqT = document.getElementById('mqTrack');
+[...mqItems,...mqItems,...mqItems].forEach(i => {
+  mqT.innerHTML += `<div class="mq-item"><em>${i.e}</em>${i.t}<em style="opacity:.25;margin-left:1.2rem">◆</em></div>`;
+});
+
+/* ──────────── CAR DATA ──────────── */
+const CARS = [
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'HOT',
+    price:'12 Weeks', base:'₹8.5L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 7.2s'},{i:'fas fa-bolt',l:'120 BHP Modified'},
+      {i:'fas fa-gears',l:'5-Speed AMT'},{i:'fas fa-gas-pump',l:'Turbo Petrol'}
+    ], bg:'linear-gradient(135deg,#1a0a00,#2a1500)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'NEW',
+    price:'12 Weeks', base:'₹10.2L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 6.8s'},{i:'fas fa-bolt',l:'140 BHP Modified'},
+      {i:'fas fa-gears',l:'6-Speed CVT'},{i:'fas fa-gas-pump',l:'Petrol Turbo'}
+    ], bg:'linear-gradient(135deg,#0a0015,#1a003a)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'BEST SELLER',
+    price:'12 Weeks', base:'₹14.5L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 9.2s'},{i:'fas fa-bolt',l:'160 BHP Modified'},
+      {i:'fas fa-gears',l:'Auto 6-Speed'},{i:'fas fa-gas-pump',l:'Petrol + Diesel'}
+    ], bg:'linear-gradient(135deg,#00100a,#001a12)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'LIMITED',
+    price:'12 Weeks', base:'₹22.5L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 8.5s'},{i:'fas fa-bolt',l:'190 BHP Hybrid'},
+      {i:'fas fa-gears',l:'E-CVT Auto'},{i:'fas fa-leaf',l:'Strong Hybrid'}
+    ], bg:'linear-gradient(135deg,#080015,#14003a)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'PREMIUM',
+    price:'12 Weeks', base:'₹12.8L', stars:4, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 9.8s'},{i:'fas fa-bolt',l:'130 BHP Modified'},
+      {i:'fas fa-gears',l:'Smart Hybrid AT'},{i:'fas fa-gas-pump',l:'Petrol MHEV'}
+    ], bg:'linear-gradient(135deg,#0a0800,#1a1200)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'POPULAR',
+    price:'12 Weeks', base:'₹9.2L', stars:4, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 10.2s'},{i:'fas fa-bolt',l:'115 BHP Modified'},
+      {i:'fas fa-gears',l:'AMT 5-Speed'},{i:'fas fa-gas-pump',l:'CNG + Petrol'}
+    ], bg:'linear-gradient(135deg,#001018,#001e2a)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'NEW',
+    price:'12 Weeks', base:'₹13.5L', stars:4, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 11.5s'},{i:'fas fa-bolt',l:'145 BHP Modified'},
+      {i:'fas fa-gears',l:'AT 6-Speed'},{i:'fas fa-users',l:'7 Seater'}
+    ], bg:'linear-gradient(135deg,#0a0500,#1a0d00)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'HOT',
+    price:'12 Weeks', base:'₹7.5L', stars:4, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 11.8s'},{i:'fas fa-bolt',l:'100 BHP Modified'},
+      {i:'fas fa-gears',l:'AMT Auto'},{i:'fas fa-gas-pump',l:'CNG Turbo'}
+    ], bg:'linear-gradient(135deg,#0a000a,#180018)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'PREMIUM',
+    price:'12 Weeks', base:'₹15.2L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 12s'},{i:'fas fa-bolt',l:'155 BHP Modified'},
+      {i:'fas fa-gears',l:'AT Automatic'},{i:'fas fa-users',l:'6 Seater'}
+    ], bg:'linear-gradient(135deg,#000818,#001028)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'LIMITED',
+    price:'12 Weeks', base:'₹11.5L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 8.9s'},{i:'fas fa-bolt',l:'135 BHP Modified'},
+      {i:'fas fa-gears',l:'Torque CVT'},{i:'fas fa-gas-pump',l:'Turbo Petrol'}
+    ], bg:'linear-gradient(135deg,#180a00,#2a1400)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'RARE',
+    price:'12 Weeks', base:'₹17.9L', stars:5, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 13.5s'},{i:'fas fa-bolt',l:'175 BHP Lifted'},
+      {i:'fas fa-gears',l:'4WD Auto'},{i:'fas fa-mountain',l:'4×4 Off-Road'}
+    ], bg:'linear-gradient(135deg,#030f00,#061a00)' },
+  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'BUDGET',
+    price:'12 Weeks', base:'₹6.5L', stars:3, specs:[
+      {i:'fas fa-gauge-high',l:'0-100 in 13.2s'},{i:'fas fa-bolt',l:'90 BHP Modified'},
+      {i:'fas fa-gears',l:'AMT 5-Speed'},{i:'fas fa-gas-pump',l:'CNG + Petrol'}
+    ], bg:'linear-gradient(135deg,#120005,#20000d)' },
+];
+
+/* ──────────── RENDER CARS ──────────── */
+function stars(n){
+  return Array.from({length:5},(_,i)=>
+    `<i class="${i<n?'fas':'far'} fa-star" ${i>=n?'style="color:#333"':''}></i>`
+  ).join('');
+}
+
+const grid = document.getElementById('carsGrid');
+CARS.forEach((car,idx) => {
+  grid.innerHTML += `
+  <div class="car-card reveal">
+    <div class="car-img" style="background:${car.bg}">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;">
+        <div style="position:absolute;inset:0;background:${car.bg};opacity:.9"></div>
+        <div style="position:relative;z-index:1;text-align:center;padding:1rem;">
+          <div style="font-size:4rem;filter:drop-shadow(0 0 20px rgba(255,215,0,.5))">🚗</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:.65rem;color:rgba(255,215,0,.6);letter-spacing:3px;margin-top:.5rem;text-transform:uppercase">${car.model}</div>
+        </div>
+      </div>
+      <div class="car-img-ov"></div>
+      <div class="car-bdg">${car.badge}</div>
+      <div class="car-stars">${stars(car.stars)}</div>
+    </div>
+    <div class="car-info">
+      <div class="car-brand-lbl">Featured Project</div>
+      <div class="car-name">${car.name}</div>
+      <div class="car-edition">${car.edition}</div>
+      <div class="car-specs">
+        ${car.specs.map(s=>`<div class="car-spec"><i class="${s.i}"></i>${s.l}</div>`).join('')}
+      </div>
+      <div class="car-price-row">
+        <div>
+          <div style="color:var(--muted);font-size:.68rem;letter-spacing:1px">Timeline</div>
+          <div class="car-price">${car.price}</div>
+          <div class="car-orig">${car.base} base</div>
+        </div>
+        <div class="car-save">MODIFIED</div>
+      </div>
+      <div class="car-actions">
+        <button class="btn-cfg" onclick="openModal('${car.name}')">
+          <i class="fas fa-sliders"></i>&nbsp;VIEW DETAILS
+        </button>
+        <button class="btn-wl" onclick="toggleWL(this)" title="Wishlist">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+    </div>
+  </div>`;
+});
+
+/* ──────────── MODAL ──────────── */
+let modPrice = 0;
+let curCar = '';
+
+function openModal(name){
+  curCar = name;
+  document.getElementById('modalTitle').textContent = 'Configure: ' + name;
+  document.getElementById('totPrice').textContent = '100';
+  modPrice = 0;
+  document.querySelectorAll('.mod-item').forEach(el => el.classList.remove('on'));
+  document.getElementById('modalOv').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('modalOv').classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalOv').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function pickColor(el){
+  document.querySelectorAll('.col-dot').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('selColor').textContent = el.dataset.c;
+}
+function togMod(el, price){
+  if(el.classList.toggle('on')) modPrice += price; else modPrice -= price;
+  document.getElementById('totPrice').textContent = '₹' + modPrice.toLocaleString('en-IN');
+}
+function addCart(){
+  toast(`✅ ${curCar} saved! We'll contact you within 24 hrs.`);
+  closeModal();
+}
+function shareConf(){
+  const txt = `My custom ${curCar} config at AS Pvt Ltd — Mods total: ₹${modPrice.toLocaleString('en-IN')}`;
+  navigator.clipboard?.writeText(txt);
+  toast('📋 Configuration copied to clipboard!');
+}
+
+/* ──────────── TOAST ──────────── */
+function toast(msg){
+  const d = document.createElement('div');
+  d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => { d.style.opacity='0'; d.style.transition='opacity .35s'; setTimeout(()=>d.remove(),400); }, 3200);
+}
+
+/* ──────────── WISHLIST ──────────── */
+function toggleWL(btn){
+  const i = btn.querySelector('i');
+  if(i.classList.contains('far')){
+    i.classList.replace('far','fas'); i.style.color='#ef4444'; toast('❤️ Added to wishlist!');
+  } else {
+    i.classList.replace('fas','far'); i.style.color=''; toast('Removed from wishlist.');
+  }
+}
+
+/* ──────────── COUNTERS ──────────── */
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.target;
+    let v = 0, step = Math.ceil(target/55);
+    const t = setInterval(() => {
+      v += step;
+      if(v >= target){ v = target; clearInterval(t); }
+      el.textContent = v + (target===98 ? '%' : '+');
+    }, 38);
+    cObs.unobserve(el);
+  });
+}, {threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
+
+/* ──────────── CHATBOT ──────────── */
+const QA = {
+  'price': 'I am open to freelance work. Rates depend on project complexity. Contact me for a quote!',
+  'contact': '📧 vibhusinghal2006@gmail.com\\n📸 LinkedIn: aditya-kumar-singhal-318458325\\n💻 GitHub: AdityaSinghal28',
+  'hello': 'Hello! Welcome to my portfolio! I\'m AS DevBot 🤖. Ask me about my skills or projects!',
+  'hi': 'Hi! Great to meet you! I\'m your AI assistant. How can I help you today? 🚀',
+  'skills': 'My main skills include React.js, Node.js, HTML/CSS, MongoDB, and AWS cloud deployment. ⚡',
+  'experience': 'I have built multiple full-stack applications from scratch, focusing on premium user experiences.',
+};
+
+let chatOpen = false;
+function toggleChat(){
+  chatOpen = !chatOpen;
+  document.getElementById('chatWin').classList.toggle('on', chatOpen);
+  document.getElementById('chatIco').className = chatOpen ? 'fas fa-times' : 'fas fa-robot';
+  if(chatOpen) document.getElementById('chatNotif').style.display = 'none';
+}
+function getReply(txt){
+  const t = txt.toLowerCase();
+  for(const [k,v] of Object.entries(QA)) if(t.includes(k)) return v;
+  return "That's a great question! For detailed help, email us at **vibhusinghal2006@gmail.com** or fill the contact form. Our experts reply within 24 hours! 😊";
+}
+function addMsg(txt, type){
+  const wrap = document.getElementById('chatMsgs');
+  const d = document.createElement('div');
+  d.className = `msg ${type}`;
+  d.innerHTML = `<div class="msg-bbl">${txt.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>`;
+  wrap.appendChild(d);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+function sendMsg(){
+  const inp = document.getElementById('chatInp');
+  const txt = inp.value.trim(); if(!txt) return;
+  addMsg(txt,'u'); inp.value = '';
+  // typing indicator
+  const wrap = document.getElementById('chatMsgs');
+  const typing = document.createElement('div');
+  typing.className = 'msg b'; typing.id = 'typing';
+  typing.innerHTML = '<div class="msg-bbl"><div class="typing-bbl"><span></span><span></span><span></span></div></div>';
+  wrap.appendChild(typing); wrap.scrollTop = wrap.scrollHeight;
+  setTimeout(() => {
+    typing.remove();
+    addMsg(getReply(txt),'b');
+  }, 1100 + Math.random()*600);
+}
+function useSugg(btn){ document.getElementById('chatInp').value = btn.textContent; sendMsg(); }
+
+/* ──────────── FORM ──────────── */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  toast("🎉 Enquiry sent! We'll reach out within 24 hours.");
+  e.target.reset();
+});
+
+/* ──────────── NAV SCROLL ──────────── */
+window.addEventListener('scroll', () => {
+  const n = document.getElementById('nav');
+  const s = scrollY > 60;
+  n.style.padding = s ? '.65rem 2.5rem' : '1.1rem 2.5rem';
+  n.style.background = s ? 'rgba(3,3,3,.96)' : 'rgba(5,5,5,.82)';
+});
+
+/* ──────────── SCROLL REVEAL ──────────── */
+const rObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold:.08});
+document.querySelectorAll('.car-card,.feat-card,.ai-card,.citem,.stat-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  rObs.observe(el);
+});
+</script>
+</body>
+</html>
