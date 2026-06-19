@@ -594,6 +594,8 @@
 </head>
 <body>
 
+<script>window.CHAT_BACKEND_URL = 'http://localhost:5001/api/chat';</script>
+
 <!-- ===================== PRELOADER ===================== -->
 <div id="preloader">
   <div class="pre-logo">ADITYA KUMAR</div>
@@ -1254,30 +1256,40 @@ function sendMsg(){
   typing.className = 'msg b'; typing.id = 'typing';
   typing.innerHTML = '<div class="msg-bbl"><div class="typing-bbl"><span></span><span></span><span></span></div></div>';
   wrap.appendChild(typing); wrap.scrollTop = wrap.scrollHeight;
-<<<<<<< HEAD
-  setTimeout(() => {
-    typing.remove();
-    addMsg(getReply(txt),'b');
-  }, 1100 + Math.random()*600);
-=======
 
-  const backendUrl = window.CHAT_BACKEND_URL || '/api/chat';
+  const backendUrl = window.CHAT_BACKEND_URL;
+  if(!backendUrl){
+    typing.remove();
+    addMsg('Error: chat backend not configured. Set `window.CHAT_BACKEND_URL` to your API endpoint.', 'b');
+    return;
+  }
 
   fetch(backendUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: txt, email: 'guest@example.com' })
   }).then(async res => {
-    const data = await res.json().catch(() => ({}));
+    const contentType = res.headers.get('content-type') || '';
+    let data = {};
+    if(contentType.includes('application/json')){
+      data = await res.json().catch(() => ({}));
+    } else {
+      data = { error: 'Invalid response from server' };
+    }
     typing.remove();
-    const answer = data?.answer || (data?.choices?.[0]?.message?.content) || (data?.message) || null;
-    if(answer) addMsg(answer, 'b');
-    else addMsg(getReply(txt), 'b');
+    if(res.ok){
+      const answer = data?.answer || (data?.choices?.[0]?.message?.content) || (data?.message) || null;
+      if(answer) addMsg(answer, 'b');
+      else addMsg(getReply(txt), 'b');
+    } else {
+      console.warn('Chat backend error', res.status, data);
+      addMsg('Error: could not get a reply from the server. See console for details.', 'b');
+    }
   }).catch(err => {
     typing.remove();
-    addMsg(getReply(txt),'b');
+    console.error('Network error when calling chat backend', err);
+    addMsg('Network error: could not reach chat server.', 'b');
   });
->>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
 }
 function useSugg(btn){ document.getElementById('chatInp').value = btn.textContent; sendMsg(); }
 
