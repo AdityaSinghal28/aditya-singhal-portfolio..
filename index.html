@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aditya Kumar Singhal | Developer Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     /* ============================================================
@@ -956,37 +958,44 @@
 <script>
 /* ──────────── PRELOADER ──────────── */
 window.addEventListener('load', () => {
+  // shorten preloader delay to reduce perceived load time
   setTimeout(() => {
     const p = document.getElementById('preloader');
-    p.style.opacity = '0'; p.style.transition = 'opacity .5s';
-    setTimeout(() => p.remove(), 550);
-  }, 2400);
+    p.style.opacity = '0'; p.style.transition = 'opacity .4s';
+    setTimeout(() => p.remove(), 450);
+  }, 600);
 });
 
 /* ──────────── PARTICLES ──────────── */
 (function(){
-  const c = document.getElementById('particles-canvas');
-  const x = c.getContext('2d');
-  const resize = () => { c.width = innerWidth; c.height = innerHeight; };
-  resize();
-  window.addEventListener('resize', resize);
-  const pts = Array.from({length:90}, () => ({
-    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-    r: Math.random() * 1.4 + .4,
-    dx: (Math.random() - .5) * .45, dy: (Math.random() - .5) * .45,
-    a: Math.random() * .45 + .08
-  }));
-  (function draw(){
-    x.clearRect(0, 0, c.width, c.height);
-    pts.forEach(p => {
-      x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      x.fillStyle = `rgba(255,215,0,${p.a})`; x.fill();
-      p.x += p.dx; p.y += p.dy;
-      if(p.x < 0 || p.x > c.width) p.dx *= -1;
-      if(p.y < 0 || p.y > c.height) p.dy *= -1;
-    });
-    requestAnimationFrame(draw);
-  })();
+  // defer heavy particle animation to idle time to reduce initial load work
+  function initParticles(){
+    const c = document.getElementById('particles-canvas');
+    if(!c) return;
+    const x = c.getContext('2d');
+    const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+    resize();
+    window.addEventListener('resize', resize);
+    const pts = Array.from({length:90}, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.4 + .4,
+      dx: (Math.random() - .5) * .45, dy: (Math.random() - .5) * .45,
+      a: Math.random() * .45 + .08
+    }));
+    (function draw(){
+      x.clearRect(0, 0, c.width, c.height);
+      pts.forEach(p => {
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        x.fillStyle = `rgba(255,215,0,${p.a})`; x.fill();
+        p.x += p.dx; p.y += p.dy;
+        if(p.x < 0 || p.x > c.width) p.dx *= -1;
+        if(p.y < 0 || p.y > c.height) p.dy *= -1;
+      });
+      requestAnimationFrame(draw);
+    })();
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(initParticles, {timeout:1500});
+  else setTimeout(initParticles, 1200);
 })();
 
 /* ──────────── BUBBLES ──────────── */
