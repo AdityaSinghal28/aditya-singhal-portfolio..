@@ -1,0 +1,41 @@
+node_modules/
+package-lock.json
+
+# dotenv files
+.env
+.env.local
+.env.*.local
+
+# Logs
+.logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Build output
+dist/
+build/
+
+# Misc
+.cache/
+coverage/
+/.nyc_output/
+
+# Secrets and local databases
+secrets/
+secrets/*
+*.sqlite
+*.sqlite3
+credentials.json
+*.pem
+*.key
+*.crt
+.env.production
+.env.backup
+.history

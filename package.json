@@ -1,0 +1,29 @@
+{
+  "name": "adityakumar-singhal-pvt-ltd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdityaSinghal28/aditya-singhal-portfolio...git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AdityaSinghal28/aditya-singhal-portfolio../issues"
+  },
+  "homepage": "https://github.com/AdityaSinghal28/aditya-singhal-portfolio..#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.7.1",
+    "openai": "^6.44.0"
+  }
+}

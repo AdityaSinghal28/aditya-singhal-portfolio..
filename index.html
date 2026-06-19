@@ -154,6 +154,9 @@
       line-height:1.8;animation:fadeUp .9s .4s ease both;
     }
     .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .6s ease both;}
+    .hero-img-wrapper{margin:1.5rem auto;animation:fadeUp .9s .5s ease both;}
+    .hero-img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:var(--glow);transition:transform .5s;display:block;margin:0 auto;}
+    .hero-img:hover{transform:scale(1.05);}
     .btn-p{
       background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
       padding:.95rem 2.5rem;border:none;
@@ -633,6 +636,12 @@
     <h1 class="hero-h1">
       CRAFTING DIGITAL<br><span>PERFECTION</span>
     </h1>
+<<<<<<< HEAD
+=======
+    <div class="hero-img-wrapper">
+      <img src="images/profile.jpg" alt="Aditya Kumar Singhal" class="hero-img" />
+    </div>
+>>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
     <p class="hero-p">
       Software developer crafting premium, high-performance web applications and digital experiences solving real-world problems.
     </p>
@@ -1004,6 +1013,14 @@ const mqT = document.getElementById('mqTrack');
 
 /* ──────────── CAR DATA ──────────── */
 const CARS = [
+<<<<<<< HEAD
+=======
+  { name:'Email Spam Detector', model:'Web App', edition:'ML + Streamlit', badge:'LIVE', link:'https://email-spam-detector-nf28cn855or9zwr8ngkvxn.streamlit.app/',
+    price:'Live Now', base:'Deployed', stars:5, specs:[
+      {i:'fas fa-brain',l:'AI-Powered Detection'},{i:'fas fa-envelope',l:'Email Analysis'},
+      {i:'fas fa-lightning-bolt',l:'Real-time Processing'},{i:'fas fa-check-circle',l:'High Accuracy'}
+    ], bg:'linear-gradient(135deg,#1a0a2e,#16213e)' },
+>>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
   { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'HOT',
     price:'12 Weeks', base:'₹8.5L', stars:5, specs:[
       {i:'fas fa-gauge-high',l:'0-100 in 7.2s'},{i:'fas fa-bolt',l:'120 BHP Modified'},
@@ -1076,7 +1093,11 @@ function stars(n){
 const grid = document.getElementById('carsGrid');
 CARS.forEach((car,idx) => {
   grid.innerHTML += `
+<<<<<<< HEAD
   <div class="car-card reveal">
+=======
+  <div class="car-card reveal" ${car.link ? `onclick="window.open('${car.link}', '_blank')"` : ''} ${car.link ? 'style="cursor:pointer"' : ''}>
+>>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
     <div class="car-img" style="background:${car.bg}">
       <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;">
         <div style="position:absolute;inset:0;background:${car.bg};opacity:.9"></div>
@@ -1105,8 +1126,13 @@ CARS.forEach((car,idx) => {
         <div class="car-save">MODIFIED</div>
       </div>
       <div class="car-actions">
+<<<<<<< HEAD
         <button class="btn-cfg" onclick="openModal('${car.name}')">
           <i class="fas fa-sliders"></i>&nbsp;VIEW DETAILS
+=======
+        <button class="btn-cfg" onclick="${car.link ? `window.open('${car.link}', '_blank')` : `openModal('${car.name}')`}" ${car.link ? '' : ''}>
+          <i class="fas fa-${car.link ? 'arrow-up-right-from-square' : 'sliders'}"></i>&nbsp;${car.link ? 'VISIT PROJECT' : 'VIEW DETAILS'}
+>>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
         </button>
         <button class="btn-wl" onclick="toggleWL(this)" title="Wishlist">
           <i class="far fa-heart"></i>
@@ -1228,10 +1254,30 @@ function sendMsg(){
   typing.className = 'msg b'; typing.id = 'typing';
   typing.innerHTML = '<div class="msg-bbl"><div class="typing-bbl"><span></span><span></span><span></span></div></div>';
   wrap.appendChild(typing); wrap.scrollTop = wrap.scrollHeight;
+<<<<<<< HEAD
   setTimeout(() => {
     typing.remove();
     addMsg(getReply(txt),'b');
   }, 1100 + Math.random()*600);
+=======
+
+  const backendUrl = window.CHAT_BACKEND_URL || '/api/chat';
+
+  fetch(backendUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: txt, email: 'guest@example.com' })
+  }).then(async res => {
+    const data = await res.json().catch(() => ({}));
+    typing.remove();
+    const answer = data?.answer || (data?.choices?.[0]?.message?.content) || (data?.message) || null;
+    if(answer) addMsg(answer, 'b');
+    else addMsg(getReply(txt), 'b');
+  }).catch(err => {
+    typing.remove();
+    addMsg(getReply(txt),'b');
+  });
+>>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
 }
 function useSugg(btn){ document.getElementById('chatInp').value = btn.textContent; sendMsg(); }
 
