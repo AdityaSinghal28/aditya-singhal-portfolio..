@@ -13,17 +13,17 @@
        VARIABLES & RESET
     ============================================================ */
     :root {
-      --gold: #FFD700;
-      --gold2: #ff9d00;
-      --bg: #050505;
-      --bg2: #0d0d0d;
-      --bg3: #111;
-      --txt: #ffffff;
-      --muted: #888;
-      --purple: #7c3aed;
-      --purple2: #4f46e5;
-      --glow: 0 0 20px rgba(255,215,0,.5),0 0 50px rgba(255,215,0,.25);
-      --border-g: 1px solid rgba(255,215,0,.2);
+      --gold: #6366f1; /* Premium Indigo */
+      --gold2: #3b82f6; /* Modern Blue */
+      --bg: #030712; /* Slate 950 */
+      --bg2: #0f172a; /* Slate 900 */
+      --bg3: #1e293b; /* Slate 800 */
+      --txt: #f9fafb; /* Light text */
+      --muted: #9ca3af; /* Gray muted text */
+      --purple: #8b5cf6;
+      --purple2: #ec4899;
+      --glow: 0 0 25px rgba(99,102,241,.3), 0 0 50px rgba(59,130,246,.15);
+      --border-g: 1px solid rgba(99,102,241,.18);
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
@@ -596,7 +596,7 @@
 </head>
 <body>
 
-<script>window.CHAT_BACKEND_URL = 'http://localhost:5001/api/chat';</script>
+<script>window.CHAT_BACKEND_URL = '/api/chat';</script>
 
 <!-- ===================== PRELOADER ===================== -->
 <div id="preloader">
@@ -621,7 +621,7 @@
     </div>
   </div>
   <ul class="nav-links">
-    <li><a href="#cars">Projects</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#ai-sec">Skills</a></li>
     <li><a href="#features">Services</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -640,17 +640,14 @@
     <h1 class="hero-h1">
       CRAFTING DIGITAL<br><span>PERFECTION</span>
     </h1>
-<<<<<<< HEAD
-=======
     <div class="hero-img-wrapper">
       <img src="images/profile.jpg" alt="Aditya Kumar Singhal" class="hero-img" />
     </div>
->>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
     <p class="hero-p">
       Software developer crafting premium, high-performance web applications and digital experiences solving real-world problems.
     </p>
     <div class="hero-btns">
-      <a href="#cars" class="btn-p"><i class="fas fa-laptop-code"></i> View Projects</a>
+      <a href="#projects" class="btn-p"><i class="fas fa-laptop-code"></i> View Projects</a>
       <a href="#contact" class="btn-s"><i class="fas fa-envelope"></i> Contact Me</a>
     </div>
   </div>
@@ -665,15 +662,15 @@
   <div class="marquee-track" id="mqTrack"></div>
 </div>
 
-<!-- ===================== CARS ===================== -->
-<section class="cars-sec" id="cars">
+<!-- ===================== PROJECTS ===================== -->
+<section class="cars-sec" id="projects">
   <div class="sec-head">
     <div class="sec-tag">My Work</div>
     <h2 class="sec-h2">Featured <span>Projects</span></h2>
     <div class="sep"></div>
     <p class="sec-p">A collection of my recent software development projects, spanning from frontend web apps to complex backend systems.</p>
   </div>
-  <div class="cars-grid" id="carsGrid"></div>
+  <div class="cars-grid" id="projectsGrid"></div>
 </section>
 
 <!-- ===================== STATS ===================== -->
@@ -861,10 +858,10 @@
       </div>
     </div>
     <div class="chat-sugg">
-      <button class="sugg-btn" onclick="useSugg(this)">Swift price?</button>
-      <button class="sugg-btn" onclick="useSugg(this)">Body kit options</button>
-      <button class="sugg-btn" onclick="useSugg(this)">Book appointment</button>
-      <button class="sugg-btn" onclick="useSugg(this)">Best off-road car</button>
+      <button class="sugg-btn" onclick="useSugg(this)">Tell me about RailTel OMS</button>
+      <button class="sugg-btn" onclick="useSugg(this)">What is IR-DataNexus?</button>
+      <button class="sugg-btn" onclick="useSugg(this)">Try AI Spam Detector</button>
+      <button class="sugg-btn" onclick="useSugg(this)">View Tech Stack</button>
     </div>
     <div class="chat-inp-area">
       <input class="chat-inp" id="chatInp" placeholder="Ask me anything…" onkeydown="if(event.key==='Enter')sendMsg()" />
@@ -877,79 +874,67 @@
   </button>
 </div>
 
-<!-- ===================== CAR VIEW DETAILS MODAL ===================== -->
+<!-- ===================== SYSTEM ARCHITECTURE & METRICS EXPLORER MODAL ===================== -->
 <div class="modal-ov" id="modalOv">
-  <div class="modal-box">
-    <div class="modal-hd">
-      <div class="modal-title" id="modalTitle">Project Details</div>
-      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+  <div class="modal-box" style="border-color: rgba(99,102,241,.4); background: #0b0f19;">
+    <div class="modal-hd" style="background: rgba(99,102,241,.08); border-color: rgba(99,102,241,.25)">
+      <div class="modal-title" id="modalTitle" style="font-family: 'Orbitron', sans-serif; font-weight: 700; color: #a78bfa; font-size: 1.15rem;">Project Details</div>
+      <button class="modal-close" onclick="closeModal()" style="border-color: rgba(99,102,241,.3); color: #a78bfa;"><i class="fas fa-times"></i></button>
     </div>
-    <div class="modal-bd">
-      <!-- COLOR -->
-      <div class="cfg-sec">
-        <div class="cfg-lbl"><i class="fas fa-palette"></i> Technologies Used</div>
-        <div class="colors">
-          <div class="col-dot on"  style="background:#FFD700"               data-c="Lamborghini Yellow"  onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#e00"                  data-c="Ferrari Red"         onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#000;border:1px solid #333" data-c="Midnight Black" onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#f0f0f0;border:1px solid #333" data-c="Pearl White" onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#1a1a8e"               data-c="Midnight Blue"       onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#2d862d"               data-c="British Racing Green" onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#7c3aed"               data-c="Ultra Violet"        onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:linear-gradient(135deg,#ccc,#888)" data-c="Silver Chrome" onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:linear-gradient(135deg,#ffd700,#ff8c00)" data-c="Gold Rush" onclick="pickColor(this)"></div>
-          <div class="col-dot"     style="background:#ff4500"               data-c="Volcanic Orange"     onclick="pickColor(this)"></div>
-        </div>
-        <p style="font-size:.78rem;color:#555;margin-top:.6rem">Selected: <span id="selColor" style="color:var(--gold)">Lamborghini Yellow</span></p>
+    <div class="modal-bd" style="padding: 1.75rem; color: #f3f4f6;">
+      
+      <!-- Summary -->
+      <div class="cfg-sec" style="margin-bottom: 1.5rem;">
+        <div class="cfg-lbl" style="color: #60a5fa; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;"><i class="fas fa-file-invoice"></i> Executive Summary</div>
+        <p id="modalSummary" style="font-size: 0.92rem; line-height: 1.6; color: #cbd5e1; font-family: 'Inter', sans-serif;"></p>
       </div>
-      <!-- BODY -->
-      <div class="cfg-sec">
-        <div class="cfg-lbl"><i class="fas fa-car-side"></i> Key Features</div>
-        <div class="mods-grid">
-          <div class="mod-item" onclick="togMod(this,45000)"><i class="fas fa-expand"></i> Wide Body Kit</div>
-          <div class="mod-item" onclick="togMod(this,25000)"><i class="fas fa-wind"></i> Front Splitter</div>
-          <div class="mod-item" onclick="togMod(this,18000)"><i class="fas fa-arrow-down"></i> Rear Diffuser</div>
-          <div class="mod-item" onclick="togMod(this,30000)"><i class="fas fa-minus"></i> Roof Spoiler</div>
-          <div class="mod-item" onclick="togMod(this,15000)"><i class="fas fa-grip-lines-vertical"></i> Side Skirts</div>
-          <div class="mod-item" onclick="togMod(this,20000)"><i class="fas fa-door-open"></i> Scissor Doors</div>
+
+      <!-- Tech Stack Badges -->
+      <div class="cfg-sec" style="margin-bottom: 1.5rem;">
+        <div class="cfg-lbl" style="color: #60a5fa; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;"><i class="fas fa-code-branch"></i> Technologies & Ecosystem</div>
+        <div id="modalBadges" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <!-- dynamically populated -->
         </div>
       </div>
-      <!-- PERFORMANCE -->
-      <div class="cfg-sec">
-        <div class="cfg-lbl"><i class="fas fa-gauge-high"></i> Metrics</div>
-        <div class="mods-grid">
-          <div class="mod-item" onclick="togMod(this,35000)"><i class="fas fa-microchip"></i> ECU Remap</div>
-          <div class="mod-item" onclick="togMod(this,22000)"><i class="fas fa-fire"></i> Sport Exhaust</div>
-          <div class="mod-item" onclick="togMod(this,28000)"><i class="fas fa-arrows-up-down"></i> Sport Suspension</div>
-          <div class="mod-item" onclick="togMod(this,40000)"><i class="fas fa-snowflake"></i> Cold Air Intake</div>
-          <div class="mod-item" onclick="togMod(this,55000)"><i class="fas fa-circle-stop"></i> Big Brake Kit</div>
-          <div class="mod-item" onclick="togMod(this,18000)"><i class="fas fa-rotate"></i> Sport Wheels</div>
+
+      <!-- Architecture Diagram Flow -->
+      <div class="cfg-sec" style="margin-bottom: 1.5rem;">
+        <div class="cfg-lbl" style="color: #60a5fa; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;"><i class="fas fa-project-diagram"></i> System Architecture Flow</div>
+        <div id="modalArchitecture" style="background: #020617; border: 1px solid #1e293b; padding: 1.2rem; border-radius: 8px; font-family: monospace; overflow-x: auto; white-space: pre;">
+          <!-- dynamically populated -->
         </div>
       </div>
-      <!-- INTERIOR -->
-      <div class="cfg-sec">
-        <div class="cfg-lbl"><i class="fas fa-star"></i> Links</div>
-        <div class="mods-grid">
-          <div class="mod-item" onclick="togMod(this,50000)"><i class="fas fa-couch"></i> Bucket Seats</div>
-          <div class="mod-item" onclick="togMod(this,25000)"><i class="fas fa-circle-dot"></i> Sport Steering</div>
-          <div class="mod-item" onclick="togMod(this,30000)"><i class="fas fa-tablet-screen-button"></i> Digital Dash</div>
-          <div class="mod-item" onclick="togMod(this,15000)"><i class="fas fa-lightbulb"></i> Ambient Lighting</div>
-          <div class="mod-item" onclick="togMod(this,20000)"><i class="fas fa-music"></i> Premium Sound</div>
-          <div class="mod-item" onclick="togMod(this,12000)"><i class="fas fa-grip-horizontal"></i> Carbon Trim</div>
+
+      <!-- Metrics -->
+      <div class="cfg-sec" style="margin-bottom: 2rem;">
+        <div class="cfg-lbl" style="color: #60a5fa; font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;"><i class="fas fa-chart-bar"></i> Engineering Metrics</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+          <div style="background: rgba(99,102,241,.06); border: 1px solid rgba(99,102,241,.15); padding: 1rem; text-align: center; border-radius: 6px;">
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: #9ca3af; letter-spacing: 1.5px; margin-bottom: 0.3rem;">API Latency</div>
+            <div id="metricLatency" style="font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; color: #a78bfa;">--</div>
+          </div>
+          <div style="background: rgba(99,102,241,.06); border: 1px solid rgba(99,102,241,.15); padding: 1rem; text-align: center; border-radius: 6px;">
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: #9ca3af; letter-spacing: 1.5px; margin-bottom: 0.3rem;">Test Coverage</div>
+            <div id="metricCoverage" style="font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; color: #a78bfa;">--</div>
+          </div>
+          <div style="background: rgba(99,102,241,.06); border: 1px solid rgba(99,102,241,.15); padding: 1rem; text-align: center; border-radius: 6px;">
+            <div style="font-size: 0.65rem; text-transform: uppercase; color: #9ca3af; letter-spacing: 1.5px; margin-bottom: 0.3rem;">Code Quality</div>
+            <div id="metricQuality" style="font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; color: #a78bfa;">--</div>
+          </div>
         </div>
       </div>
-      <!-- PRICE -->
-      <div class="price-bar">
-        <div>
-          <div style="color:var(--muted);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem">Project Complexity Score</div>
-          <div class="tot-price" id="totPrice">100</div>
-          <div style="color:var(--muted);font-size:.72rem;margin-top:.3rem">Base car price not included</div>
+
+      <!-- BOTTOM BAR / LINKS -->
+      <div class="price-bar" style="background: rgba(99,102,241,.03); border: 1px solid rgba(99,102,241,.15); padding: 1.25rem; border-radius: 8px;">
+        <div style="flex: 1;">
+          <div style="color: #9ca3af; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.1rem;">Repository Status</div>
+          <div id="repoStatus" style="font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: #60a5fa;">Public Open-Source</div>
         </div>
-        <div class="price-btns">
-          <button class="btn-p" onclick="addCart()"><i class="fas fa-cart-shopping"></i>&nbsp;Add to Cart</button>
-          <button class="btn-s" onclick="shareConf()" style="padding:.7rem 1.2rem"><i class="fas fa-share-nodes"></i>&nbsp;Share</button>
+        <div class="price-btns" id="modalActions">
+          <!-- dynamically populated -->
         </div>
       </div>
+
     </div>
   </div>
 </div>
@@ -1009,7 +994,6 @@ function spawnBubble(){
 }
 setInterval(spawnBubble, 1400);
 
-/* ──────────── MARQUEE ──────────── */
 const mqItems = [
   {t:'Full Stack Development',e:'⚡'},{t:'React.js & Next.js',e:'⚛️'},
   {t:'API Development',e:'🚀'},{t:'UI/UX Design',e:'🎨'},
@@ -1022,131 +1006,117 @@ const mqT = document.getElementById('mqTrack');
   mqT.innerHTML += `<div class="mq-item"><em>${i.e}</em>${i.t}<em style="opacity:.25;margin-left:1.2rem">◆</em></div>`;
 });
 
-/* ──────────── CAR DATA ──────────── */
-const CARS = [
-<<<<<<< HEAD
-=======
-  { name:'Email Spam Detector', model:'Web App', edition:'ML + Streamlit', badge:'LIVE', link:'https://email-spam-detector-nf28cn855or9zwr8ngkvxn.streamlit.app/',
-    price:'Live Now', base:'Deployed', stars:5, specs:[
-      {i:'fas fa-brain',l:'AI-Powered Detection'},{i:'fas fa-envelope',l:'Email Analysis'},
-      {i:'fas fa-lightning-bolt',l:'Real-time Processing'},{i:'fas fa-check-circle',l:'High Accuracy'}
-    ], bg:'linear-gradient(135deg,#1a0a2e,#16213e)' },
->>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'HOT',
-    price:'12 Weeks', base:'₹8.5L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 7.2s'},{i:'fas fa-bolt',l:'120 BHP Modified'},
-      {i:'fas fa-gears',l:'5-Speed AMT'},{i:'fas fa-gas-pump',l:'Turbo Petrol'}
-    ], bg:'linear-gradient(135deg,#1a0a00,#2a1500)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'NEW',
-    price:'12 Weeks', base:'₹10.2L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 6.8s'},{i:'fas fa-bolt',l:'140 BHP Modified'},
-      {i:'fas fa-gears',l:'6-Speed CVT'},{i:'fas fa-gas-pump',l:'Petrol Turbo'}
-    ], bg:'linear-gradient(135deg,#0a0015,#1a003a)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'BEST SELLER',
-    price:'12 Weeks', base:'₹14.5L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 9.2s'},{i:'fas fa-bolt',l:'160 BHP Modified'},
-      {i:'fas fa-gears',l:'Auto 6-Speed'},{i:'fas fa-gas-pump',l:'Petrol + Diesel'}
-    ], bg:'linear-gradient(135deg,#00100a,#001a12)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'LIMITED',
-    price:'12 Weeks', base:'₹22.5L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 8.5s'},{i:'fas fa-bolt',l:'190 BHP Hybrid'},
-      {i:'fas fa-gears',l:'E-CVT Auto'},{i:'fas fa-leaf',l:'Strong Hybrid'}
-    ], bg:'linear-gradient(135deg,#080015,#14003a)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'PREMIUM',
-    price:'12 Weeks', base:'₹12.8L', stars:4, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 9.8s'},{i:'fas fa-bolt',l:'130 BHP Modified'},
-      {i:'fas fa-gears',l:'Smart Hybrid AT'},{i:'fas fa-gas-pump',l:'Petrol MHEV'}
-    ], bg:'linear-gradient(135deg,#0a0800,#1a1200)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'POPULAR',
-    price:'12 Weeks', base:'₹9.2L', stars:4, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 10.2s'},{i:'fas fa-bolt',l:'115 BHP Modified'},
-      {i:'fas fa-gears',l:'AMT 5-Speed'},{i:'fas fa-gas-pump',l:'CNG + Petrol'}
-    ], bg:'linear-gradient(135deg,#001018,#001e2a)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'NEW',
-    price:'12 Weeks', base:'₹13.5L', stars:4, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 11.5s'},{i:'fas fa-bolt',l:'145 BHP Modified'},
-      {i:'fas fa-gears',l:'AT 6-Speed'},{i:'fas fa-users',l:'7 Seater'}
-    ], bg:'linear-gradient(135deg,#0a0500,#1a0d00)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'HOT',
-    price:'12 Weeks', base:'₹7.5L', stars:4, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 11.8s'},{i:'fas fa-bolt',l:'100 BHP Modified'},
-      {i:'fas fa-gears',l:'AMT Auto'},{i:'fas fa-gas-pump',l:'CNG Turbo'}
-    ], bg:'linear-gradient(135deg,#0a000a,#180018)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'PREMIUM',
-    price:'12 Weeks', base:'₹15.2L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 12s'},{i:'fas fa-bolt',l:'155 BHP Modified'},
-      {i:'fas fa-gears',l:'AT Automatic'},{i:'fas fa-users',l:'6 Seater'}
-    ], bg:'linear-gradient(135deg,#000818,#001028)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'LIMITED',
-    price:'12 Weeks', base:'₹11.5L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 8.9s'},{i:'fas fa-bolt',l:'135 BHP Modified'},
-      {i:'fas fa-gears',l:'Torque CVT'},{i:'fas fa-gas-pump',l:'Turbo Petrol'}
-    ], bg:'linear-gradient(135deg,#180a00,#2a1400)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'RARE',
-    price:'12 Weeks', base:'₹17.9L', stars:5, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 13.5s'},{i:'fas fa-bolt',l:'175 BHP Lifted'},
-      {i:'fas fa-gears',l:'4WD Auto'},{i:'fas fa-mountain',l:'4×4 Off-Road'}
-    ], bg:'linear-gradient(135deg,#030f00,#061a00)' },
-  { name:'Premium Project', model:'Web App', edition:'Full Stack', badge:'BUDGET',
-    price:'12 Weeks', base:'₹6.5L', stars:3, specs:[
-      {i:'fas fa-gauge-high',l:'0-100 in 13.2s'},{i:'fas fa-bolt',l:'90 BHP Modified'},
-      {i:'fas fa-gears',l:'AMT 5-Speed'},{i:'fas fa-gas-pump',l:'CNG + Petrol'}
-    ], bg:'linear-gradient(135deg,#120005,#20000d)' },
+/* ──────────── PROJECTS DATA ──────────── */
+const PROJECTS = [
+  {
+    name: 'RailTel Operations Management System (RailTel OMS)',
+    model: 'Enterprise Operational Portal',
+    edition: 'React · TanStack Start · Tailwind CSS v4',
+    badge: 'INTERNAL ACTIVE',
+    link: '',
+    stars: 5,
+    specs: [
+      { i: 'fas fa-network-wired', l: '6 Regions & 25 States Coverage' },
+      { i: 'fas fa-server', l: 'Unified Datacenter Control' },
+      { i: 'fas fa-shield-halved', l: 'Role-Based Access Control' },
+      { i: 'fas fa-chart-line', l: 'Real-time System Synchronization' }
+    ],
+    summary: 'A secure, high-scale centralized operations platform engineered for RailTel to manage server configurations, active projects, system variants, and network nodes across India.',
+    bg: 'linear-gradient(135deg, #1e1b4b, #311042)',
+    badges: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS v4', 'Lucide React', 'Shadcn UI'],
+    architecture: 'TanStack Start Web UI  ──[Secure TLS]──>  API Gateway / Operations Engine  ──[GraphQL/SQL]──>  Enterprise DB System',
+    metrics: { latency: '< 120ms', coverage: '92%', quality: 'A+' },
+    repo: 'Private Enterprise Repository'
+  },
+  {
+    name: 'IR-DataNexus',
+    model: 'High-Performance Streaming Pipeline',
+    edition: 'Rust · Redpanda · FastAPI · Redis',
+    badge: 'ACTIVE RUNNING',
+    link: '',
+    stars: 5,
+    specs: [
+      { i: 'fas fa-bolt', l: 'Rust Multi-threaded Scheduling' },
+      { i: 'fas fa-layer-group', l: 'Redpanda / Kafka Streaming' },
+      { i: 'fas fa-database', l: 'Redis Cache Layer' },
+      { i: 'fas fa-microphone', l: 'AWS Polly Voice Assistant' }
+    ],
+    summary: 'A high-throughput railway telemetry pipeline processing real-time scheduling calculations, caching telemetry in Redis, and providing AI-synthesized audio assistance.',
+    bg: 'linear-gradient(135deg, #022c22, #064e3b)',
+    badges: ['Rust', 'Python', 'FastAPI', 'Redpanda (Kafka)', 'Redis', 'AWS Polly', 'Docker'],
+    architecture: 'Telemetry Feed  ──>  FastAPI  ──[Stream]──>  Redpanda Topic  ──>  Rust Scheduling Daemon  ──[Cache]──>  Redis Server',
+    metrics: { latency: '< 15ms', coverage: '88%', quality: 'A' },
+    repo: 'Public GitHub (Monorepo)'
+  },
+  {
+    name: 'AI Email Spam Detector',
+    model: 'Machine Learning Classification App',
+    edition: 'Python · Streamlit · Scikit-Learn',
+    badge: 'LIVE DEPLOYED',
+    link: 'https://email-spam-detector-nf28cn855or9zwr8ngkvxn.streamlit.app/',
+    stars: 5,
+    specs: [
+      { i: 'fas fa-brain', l: 'Multinomial Naive Bayes' },
+      { i: 'fas fa-calculator', l: 'TF-IDF Text Vectorization' },
+      { i: 'fas fa-chart-line', l: '95%+ Accuracy Model' },
+      { i: 'fas fa-clock-rotate-left', l: 'Local Analysis Log History' }
+    ],
+    summary: 'A natural language processing application trained on spam/ham datasets to identify unsolicited bulk emails, fraud attempts, and phishing threats locally with confidence scoring.',
+    bg: 'linear-gradient(135deg, #0f172a, #1e293b)',
+    badges: ['Python', 'Streamlit', 'Scikit-Learn', 'NLTK', 'Pandas', 'Naive Bayes'],
+    architecture: 'Input Text  ──>  TF-IDF Vectorizer  ──>  Multinomial Naive Bayes Model  ──[Inference]──>  Spam / Ham Classification Output',
+    metrics: { latency: '< 50ms', coverage: '95% Acc', quality: 'A' },
+    repo: 'Public Open-Source'
+  }
 ];
 
-/* ──────────── RENDER CARS ──────────── */
+/* ──────────── RENDER PROJECTS ──────────── */
 function stars(n){
   return Array.from({length:5},(_,i)=>
     `<i class="${i<n?'fas':'far'} fa-star" ${i>=n?'style="color:#333"':''}></i>`
   ).join('');
 }
 
-const grid = document.getElementById('carsGrid');
-CARS.forEach((car,idx) => {
+const grid = document.getElementById('projectsGrid');
+PROJECTS.forEach((proj, idx) => {
   grid.innerHTML += `
-<<<<<<< HEAD
-  <div class="car-card reveal">
-=======
-  <div class="car-card reveal" ${car.link ? `onclick="window.open('${car.link}', '_blank')"` : ''} ${car.link ? 'style="cursor:pointer"' : ''}>
->>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
-    <div class="car-img" style="background:${car.bg}">
-      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;">
-        <div style="position:absolute;inset:0;background:${car.bg};opacity:.9"></div>
-        <div style="position:relative;z-index:1;text-align:center;padding:1rem;">
-          <div style="font-size:4rem;filter:drop-shadow(0 0 20px rgba(255,215,0,.5))">🚗</div>
-          <div style="font-family:'Orbitron',sans-serif;font-size:.65rem;color:rgba(255,215,0,.6);letter-spacing:3px;margin-top:.5rem;text-transform:uppercase">${car.model}</div>
+  <div class="car-card reveal" style="border-radius: 12px; overflow: hidden; background: var(--bg2); border-color: rgba(99,102,241,0.15)">
+    <div class="car-img" style="background:${proj.bg}; display: flex; align-items: center; justify-content: center; height: 180px;">
+      <div style="text-align:center; padding: 1.5rem; relative; z-index: 2;">
+        <div style="font-size: 3.5rem; margin-bottom: 0.5rem; filter: drop-shadow(0 0 15px rgba(99,102,241,0.4))">
+          ${idx === 0 ? '📊' : idx === 1 ? '⚡' : '🛡️'}
         </div>
+        <div style="font-family:'Orbitron',sans-serif; font-size:.65rem; color:rgba(99,102,241,0.85); letter-spacing:3px; text-transform:uppercase">${proj.model}</div>
       </div>
-      <div class="car-img-ov"></div>
-      <div class="car-bdg">${car.badge}</div>
-      <div class="car-stars">${stars(car.stars)}</div>
+      <div class="car-img-ov" style="background: linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.95) 100%)"></div>
+      <div class="car-bdg" style="background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: #fff; border-radius: 4px; font-size: 0.58rem; font-weight: 800;">${proj.badge}</div>
+      <div class="car-stars">${stars(proj.stars)}</div>
     </div>
-    <div class="car-info">
-      <div class="car-brand-lbl">Featured Project</div>
-      <div class="car-name">${car.name}</div>
-      <div class="car-edition">${car.edition}</div>
-      <div class="car-specs">
-        ${car.specs.map(s=>`<div class="car-spec"><i class="${s.i}"></i>${s.l}</div>`).join('')}
+    <div class="car-info" style="padding: 1.5rem;">
+      <div class="car-brand-lbl" style="font-size: 0.65rem; color: #a78bfa; letter-spacing: 2px;">PRODUCTION PROJECT</div>
+      <div class="car-name" style="font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.35rem 0; min-height: 2.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${proj.name}</div>
+      <div class="car-edition" style="font-size: 0.78rem; color: var(--muted); margin-bottom: 1.2rem;">${proj.edition}</div>
+      
+      <div class="car-specs" style="margin-bottom: 1.2rem; min-height: 4.8rem;">
+        ${proj.specs.map(s=>`<div class="car-spec" style="font-size: 0.8rem; color: #9ca3af;"><i class="${s.i}" style="color: #60a5fa; font-size: 0.75rem; margin-right: 0.5rem;"></i>${s.l}</div>`).join('')}
       </div>
-      <div class="car-price-row">
+
+      <div class="car-price-row" style="border-top-color: rgba(255,255,255,0.04); padding-top: 1rem;">
         <div>
-          <div style="color:var(--muted);font-size:.68rem;letter-spacing:1px">Timeline</div>
-          <div class="car-price">${car.price}</div>
-          <div class="car-orig">${car.base} base</div>
+          <div style="color:var(--muted); font-size:.65rem; text-transform: uppercase; letter-spacing:1px">Release Status</div>
+          <div class="car-price" style="font-size: 0.95rem; color: #60a5fa; font-family: 'Orbitron', sans-serif;">
+            ${proj.link ? 'Live Active' : 'Deployed'}
+          </div>
         </div>
-        <div class="car-save">MODIFIED</div>
+        <div class="car-save" style="background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); color: #a78bfa; border-radius: 4px; font-weight: 700; font-size: 0.58rem;">VERIFIED</div>
       </div>
-      <div class="car-actions">
-<<<<<<< HEAD
-        <button class="btn-cfg" onclick="openModal('${car.name}')">
-          <i class="fas fa-sliders"></i>&nbsp;VIEW DETAILS
-=======
-        <button class="btn-cfg" onclick="${car.link ? `window.open('${car.link}', '_blank')` : `openModal('${car.name}')`}" ${car.link ? '' : ''}>
-          <i class="fas fa-${car.link ? 'arrow-up-right-from-square' : 'sliders'}"></i>&nbsp;${car.link ? 'VISIT PROJECT' : 'VIEW DETAILS'}
->>>>>>> 76e592f (Add server, chat UI, .gitignore, .env example and project files)
+
+      <div class="car-actions" style="margin-top: 1.2rem;">
+        <button class="btn-cfg" onclick="openModal(${idx})" style="background: linear-gradient(135deg, #6366f1, #3b82f6); color: #fff; border-radius: 4px; font-size: 0.72rem; padding: 0.65rem 0.5rem; flex: 1;">
+          <i class="fas fa-network-wired"></i>&nbsp;SYSTEM ARCHITECTURE
         </button>
-        <button class="btn-wl" onclick="toggleWL(this)" title="Wishlist">
-          <i class="far fa-heart"></i>
+        <button class="btn-wl" onclick="toggleStar(this, '${proj.name}')" title="Star Project" style="border-color: rgba(99,102,241,0.25); border-radius: 4px; padding: 0.65rem 1rem;">
+          <i class="far fa-star" style="font-size: 0.85rem;"></i>
         </button>
       </div>
     </div>
@@ -1154,58 +1124,88 @@ CARS.forEach((car,idx) => {
 });
 
 /* ──────────── MODAL ──────────── */
-let modPrice = 0;
-let curCar = '';
+let curProjectIdx = null;
 
-function openModal(name){
-  curCar = name;
-  document.getElementById('modalTitle').textContent = 'Configure: ' + name;
-  document.getElementById('totPrice').textContent = '100';
-  modPrice = 0;
-  document.querySelectorAll('.mod-item').forEach(el => el.classList.remove('on'));
+function openModal(idx){
+  curProjectIdx = idx;
+  const proj = PROJECTS[idx];
+  
+  document.getElementById('modalTitle').textContent = proj.name;
+  document.getElementById('modalSummary').textContent = proj.summary;
+  
+  // Render badges
+  const badgesContainer = document.getElementById('modalBadges');
+  badgesContainer.innerHTML = proj.badges.map(b => `
+    <span style="background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25); color: #cbd5e1; padding: 0.3rem 0.7rem; border-radius: 50px; font-size: 0.75rem; font-weight: 500; font-family: 'Inter', sans-serif;">
+      ${b}
+    </span>
+  `).join('');
+  
+  // Render Architecture Flow
+  document.getElementById('modalArchitecture').innerHTML = `
+<div style="font-size: 0.78rem; line-height: 1.5; color: #34d399; font-weight: 600; font-family: monospace;">${proj.architecture}</div>
+  `;
+  
+  // Populate metrics
+  document.getElementById('metricLatency').textContent = proj.metrics.latency;
+  document.getElementById('metricCoverage').textContent = proj.metrics.coverage;
+  document.getElementById('metricQuality').textContent = proj.metrics.quality;
+  
+  // Set Repository status
+  document.getElementById('repoStatus').textContent = proj.repo;
+  
+  // Actions
+  const actionsContainer = document.getElementById('modalActions');
+  let launchBtn = '';
+  if(proj.link) {
+    launchBtn = `<button class="btn-p" onclick="window.open('${proj.link}', '_blank')" style="background: linear-gradient(135deg, #6366f1, #3b82f6); color: #fff; padding: 0.65rem 1.4rem; font-size: 0.75rem; border-radius: 4px; justify-content: center; align-items: center;"><i class="fas fa-external-link-alt"></i>&nbsp;LAUNCH LIVE APP</button>`;
+  } else {
+    launchBtn = `<button class="btn-p" onclick="toast('ℹ️ This application is hosted inside a private secure network.')" style="background: #1e293b; border: 1px solid #334155; color: #9ca3af; padding: 0.65rem 1.4rem; font-size: 0.75rem; border-radius: 4px; cursor: not-allowed; justify-content: center; align-items: center;"><i class="fas fa-lock"></i>&nbsp;INTERNAL SYSTEM</button>`;
+  }
+  
+  actionsContainer.innerHTML = `
+    ${launchBtn}
+    <button class="btn-s" onclick="requestWalkthrough('${proj.name}')" style="padding: 0.65rem 1.4rem; font-size: 0.75rem; border-color: rgba(99,102,241,0.4); color: #a78bfa; border-radius: 4px; background: transparent; transition: all 0.3s; justify-content: center; align-items: center;"><i class="fas fa-chalkboard-user"></i>&nbsp;WALKTHROUGH</button>
+  `;
+  
   document.getElementById('modalOv').classList.add('on');
   document.body.style.overflow = 'hidden';
 }
+
 function closeModal(){
   document.getElementById('modalOv').classList.remove('on');
   document.body.style.overflow = '';
 }
 document.getElementById('modalOv').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
 
-function pickColor(el){
-  document.querySelectorAll('.col-dot').forEach(c=>c.classList.remove('on'));
-  el.classList.add('on');
-  document.getElementById('selColor').textContent = el.dataset.c;
-}
-function togMod(el, price){
-  if(el.classList.toggle('on')) modPrice += price; else modPrice -= price;
-  document.getElementById('totPrice').textContent = '₹' + modPrice.toLocaleString('en-IN');
-}
-function addCart(){
-  toast(`✅ ${curCar} saved! We'll contact you within 24 hrs.`);
+function requestWalkthrough(name) {
+  toast(`👨‍💻 Architecture demo request received! Aditya will coordinate a review of ${name}.`);
   closeModal();
 }
+
 function shareConf(){
-  const txt = `My custom ${curCar} config at AS Pvt Ltd — Mods total: ₹${modPrice.toLocaleString('en-IN')}`;
+  const txt = `Check out Aditya Kumar Singhal's Developer Portfolio showcasing RailTel OMS, IR-DataNexus, and AI Spam Detector!`;
   navigator.clipboard?.writeText(txt);
-  toast('📋 Configuration copied to clipboard!');
+  toast('📋 Portfolio link copied to clipboard!');
 }
 
 /* ──────────── TOAST ──────────── */
 function toast(msg){
   const d = document.createElement('div');
   d.className = 'toast'; d.textContent = msg;
+  d.style.borderColor = 'rgba(99,102,241,0.5)';
+  d.style.background = 'rgba(15,23,42,0.95)';
   document.body.appendChild(d);
   setTimeout(() => { d.style.opacity='0'; d.style.transition='opacity .35s'; setTimeout(()=>d.remove(),400); }, 3200);
 }
 
-/* ──────────── WISHLIST ──────────── */
-function toggleWL(btn){
+/* ──────────── STAR PROJECT ──────────── */
+function toggleStar(btn, name){
   const i = btn.querySelector('i');
   if(i.classList.contains('far')){
-    i.classList.replace('far','fas'); i.style.color='#ef4444'; toast('❤️ Added to wishlist!');
+    i.classList.replace('far','fas'); i.style.color='#f59e0b'; toast(`⭐ Starred the ${name} project!`);
   } else {
-    i.classList.replace('fas','far'); i.style.color=''; toast('Removed from wishlist.');
+    i.classList.replace('fas','far'); i.style.color=''; toast(`Unstarred ${name}.`);
   }
 }
 
@@ -1218,7 +1218,7 @@ const cObs = new IntersectionObserver(entries => {
     const t = setInterval(() => {
       v += step;
       if(v >= target){ v = target; clearInterval(t); }
-      el.textContent = v + (target===98 ? '%' : '+');
+      el.textContent = v + (target===98 ? '%' : target===100 ? '%' : '+');
     }, 38);
     cObs.unobserve(el);
   });
@@ -1227,14 +1227,15 @@ document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
 
 /* ──────────── CHATBOT ──────────── */
 const QA = {
-  'price': 'I am open to freelance work. Rates depend on project complexity. Contact me for a quote!',
-  'contact': '📧 vibhusinghal2006@gmail.com\\n📸 LinkedIn: aditya-kumar-singhal-318458325\\n💻 GitHub: AdityaSinghal28',
-  'hello': 'Hello! Welcome to my portfolio! I\'m AS DevBot 🤖. Ask me about my skills or projects!',
+  'railtel': 'RailTel OMS is a centralized Operations Management System built with React, TanStack Start, and TypeScript. It features a complete dashboard to sync and track customer configurations, regional server networks (6 regions, 25 states), and active variants in real-time.',
+  'datanexus': 'IR-DataNexus is a high-performance Indian Railways scheduling and event stream processor. It uses a Rust scheduling engine, Redis caching, and Redpanda (Kafka) streaming served via a FastAPI backend.',
+  'spam': 'The AI Email Spam Detector is a machine learning web app built in Streamlit. It uses Scikit-Learn\'s Multinomial Naive Bayes classifier and TF-IDF vectorization to detect email scams with ~95% accuracy. Live at: https://email-spam-detector-nf28cn855or9zwr8ngkvxn.streamlit.app/',
+  'skills': 'Aditya\'s key technical skills include: Frontend (React, Next.js, TanStack Start, TypeScript, CSS/Tailwind), Backend (Node.js, Express, FastAPI, Python, Rust), Databases (Redis, MongoDB, PostgreSQL), Streaming (Redpanda, Kafka), and DevOps (Docker, AWS, Git).',
+  'hello': 'Hello! Welcome to my portfolio! I\'m AS DevBot 🤖. Ask me about my developer skills or projects!',
   'hi': 'Hi! Great to meet you! I\'m your AI assistant. How can I help you today? 🚀',
-  'skills': 'My main skills include React.js, Node.js, HTML/CSS, MongoDB, and AWS cloud deployment. ⚡',
   'experience': 'I have built multiple full-stack applications from scratch, focusing on premium user experiences.',
+  'contact': '📧 adityakumarsinghal07@gmail.com\\n📸 LinkedIn: aditya-kumar-singhal-318458325\\n💻 GitHub: AdityaSinghal28',
 };
-
 let chatOpen = false;
 function toggleChat(){
   chatOpen = !chatOpen;
@@ -1291,23 +1292,57 @@ function sendMsg(){
       if(answer) addMsg(answer, 'b');
       else addMsg(getReply(txt), 'b');
     } else {
-      console.warn('Chat backend error', res.status, data);
-      addMsg('Error: could not get a reply from the server. See console for details.', 'b');
+      console.warn('Chat backend error, using local fallback', res.status, data);
+      addMsg(getReply(txt), 'b');
     }
   }).catch(err => {
     typing.remove();
-    console.error('Network error when calling chat backend', err);
-    addMsg('Network error: could not reach chat server.', 'b');
+    console.error('Network error when calling chat backend, using local fallback', err);
+    addMsg(getReply(txt), 'b');
   });
 }
 function useSugg(btn){ document.getElementById('chatInp').value = btn.textContent; sendMsg(); }
 
 /* ──────────── FORM ──────────── */
-document.getElementById('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  toast("🎉 Enquiry sent! We'll reach out within 24 hours.");
-  e.target.reset();
-});
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const formData = new FormData(contactForm);
+    const payload = {
+      name: formData.get('name')?.toString().trim(),
+      email: formData.get('email')?.toString().trim(),
+      phone: formData.get('phone')?.toString().trim(),
+      subject: formData.get('subject')?.toString().trim(),
+      message: formData.get('message')?.toString().trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.message) {
+      toast('Please fill in your name, email, and message.');
+      return;
+    }
+
+    toast('Sending your enquiry…');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        console.error('Contact form error', res.status, data);
+        toast(data.error || 'Could not send enquiry. Please email directly.');
+        return;
+      }
+      toast(data.message || 'Message sent! I will get back to you soon.');
+      contactForm.reset();
+    } catch (err) {
+      console.error('Contact form network error', err);
+      toast('Network error: could not send enquiry. Please email directly.');
+    }
+  });
+}
 
 /* ──────────── NAV SCROLL ──────────── */
 window.addEventListener('scroll', () => {
